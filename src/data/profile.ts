@@ -3,7 +3,7 @@ import type { T } from '../i18n/ui';
 export const facts: { k: T; v: T }[] = [
   { k: { en: 'Available', fr: 'Disponible' }, v: { en: 'From June 2027', fr: 'À partir de juin 2027' } },
   { k: { en: 'Open to', fr: 'Pays visés' }, v: { en: 'Switzerland, Ireland, Luxembourg, the Netherlands, France', fr: 'Suisse, Irlande, Luxembourg, Pays-Bas, France' } },
-  { k: { en: 'Languages', fr: 'Langues' }, v: { en: 'French (native), English (fluent)', fr: 'Français (langue maternelle), anglais (courant)' } },
+  { k: { en: 'Languages', fr: 'Langues' }, v: { en: 'French (native), English (fluent, IELTS Academic 6.5)', fr: 'Français (langue maternelle), anglais (courant, IELTS Academic 6.5)' } },
   { k: { en: 'Work status', fr: 'Statut' }, v: { en: 'EU citizen, eligible for a Swiss work permit', fr: 'Citoyen de l’UE, éligible à un permis de travail suisse' } },
   { k: { en: 'Before law', fr: 'Avant le droit' }, v: { en: 'Two years writing GDPR and compliance procedures at SNCF Voyageurs, Paris', fr: 'Deux ans de rédaction de procédures RGPD et de conformité chez SNCF Voyageurs, à Paris' } },
 ];
@@ -40,12 +40,21 @@ export const education: TimelineItem[] = [
     },
   },
   {
-    when: '2022 – 2025',
-    what: { en: 'Bachelor of Technology (BUT) in Business and Administration Management', fr: 'BUT Gestion des entreprises et des administrations' },
-    where: { en: 'Université Paris Cité, France', fr: 'Université Paris Cité, France' },
+    when: '2026',
+    what: { en: 'IELTS Academic, overall band 6.5 (CEFR B2)', fr: 'IELTS Academic, score global 6.5 (niveau B2)' },
+    where: { en: 'British Council, IDP and Cambridge University Press & Assessment', fr: 'British Council, IDP et Cambridge University Press & Assessment' },
     detail: {
-      en: 'Entrepreneurship track, completed through three years of work-study. Accounting, taxation, digital data processing, change management, corporate social responsibility.',
-      fr: 'Parcours entrepreneuriat, en alternance pendant trois ans. Comptabilité, fiscalité, traitement des données numériques, conduite du changement, responsabilité sociétale des entreprises.',
+      en: 'Reading 7.0, listening 6.0, writing 6.0, speaking 6.0. Test of March 2026.',
+      fr: 'Compréhension écrite 7.0, compréhension orale 6.0, expression écrite 6.0, expression orale 6.0. Test de mars 2026.',
+    },
+  },
+  {
+    when: '2022 – 2025',
+    what: { en: 'Bachelor of Technology (BUT) in Business and Administration Management, mention Assez Bien', fr: 'BUT Gestion des entreprises et des administrations, mention Assez Bien' },
+    where: { en: 'Université Paris Cité (IUT Paris – Rives de Seine), France', fr: 'Université Paris Cité (IUT Paris – Rives de Seine), France' },
+    detail: {
+      en: 'National bachelor’s-level degree (grade de licence). Track: management, entrepreneurship and business management, completed through three years of work-study. Accounting, taxation, digital data processing, change management, corporate social responsibility.',
+      fr: 'Diplôme national conférant le grade de licence. Parcours Gestion, entrepreneuriat et management d’activités, en alternance pendant trois ans. Comptabilité, fiscalité, traitement des données numériques, conduite du changement, responsabilité sociétale des entreprises.',
     },
   },
 ];
@@ -87,7 +96,7 @@ export const competencies: { k: T; v: T }[] = [
   { k: { en: 'Legal and regulatory', fr: 'Juridique et réglementaire' }, v: { en: 'GDPR (procedure drafting in practice); EU digital regulation and IP; legal research with Westlaw, vLex and Légifrance', fr: 'RGPD (rédaction de procédures en entreprise) ; régulation numérique européenne et propriété intellectuelle ; recherche sur Westlaw, vLex et Légifrance' } },
   { k: { en: 'Compliance and finance', fr: 'Conformité et finance' }, v: { en: 'Internal equipment and process checks, CSR and ESG standards, accounting and VAT fundamentals', fr: 'Contrôles internes du matériel et des processus, normes RSE et ESG, bases de comptabilité et de TVA' } },
   { k: { en: 'AI tools', fr: 'Outils d’IA' }, v: { en: 'Generative AI tools such as Claude and ChatGPT; building automated agents with Zapier and n8n', fr: 'Outils d’IA générative comme Claude et ChatGPT ; création d’agents automatisés avec Zapier et n8n' } },
-  { k: { en: 'Languages', fr: 'Langues' }, v: { en: 'French (native); English (fluent, LLM taught in English, based in Ireland since September 2025)', fr: 'Français (langue maternelle) ; anglais (courant, LLM enseigné en anglais, installé en Irlande depuis septembre 2025)' } },
+  { k: { en: 'Languages', fr: 'Langues' }, v: { en: 'French (native); English (fluent: IELTS Academic 6.5, CEFR B2, with 7.0 in reading, March 2026; LLM taught in English; based in Ireland since September 2025)', fr: 'Français (langue maternelle) ; anglais (courant : IELTS Academic 6.5, niveau B2 du CECRL, dont 7.0 en compréhension écrite, mars 2026 ; LLM enseigné en anglais ; installé en Irlande depuis septembre 2025)' } },
 ];
 
 export const activities: T[] = [
