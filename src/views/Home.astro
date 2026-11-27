@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import MetroMap from '../components/MetroMap.astro';
+import EssayRoute from '../components/EssayRoute.astro';
+import SkillsTable from '../components/SkillsTable.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Timeline from '../components/Timeline.astro';
+import { ui, path, type Lang } from '../i18n/ui';
+import { PERSON } from '../config';
+import { facts, education, experience } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const recent = [education[0], experience[0], experience[1]];
+---
+<Base lang={lang}>
+  <section class="band">
+    <div class="wrap hero">
+      <div>
+        <h1>{PERSON.name}</h1>
+        <p class="lead">{ui.hero.lead[lang]}</p>
+        <div class="cta">
+          <a class="btn solid" href={path(lang, 'contact/')}>{ui.hero.email[lang]}</a>
+          <a class="btn" href={path(lang, 'cv/')}>{ui.hero.cv[lang]}</a>
+          <a class="btn" href={PERSON.linkedin}>LinkedIn</a>
+        </div>
+        <p class="mail">{PERSON.email}</p>
+      </div>
+      <dl class="facts">
+        {facts.map((f) => <><dt>{f.k[lang]}</dt><dd>{f.v[lang]}</dd></>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="map" style="padding-top:8px">
+    <div class="wrap"><MetroMap lang={lang} /></div>
+  </section>
+
+  <section class="band" id="writing">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>{ui.essays.title[lang]}</h2>
+        <p>{ui.essays.intro[lang]}</p>
+      </div>
+      <EssayRoute lang={lang} />
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap"><SkillsTable lang={lang} /></div>
+  </section>
+
+  <section class="band" id="experience">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>{ui.cv.teaser[lang]}</h2>
+        <p>{ui.cv.intro[lang]} <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}</a></p>
+      </div>
+      <Timeline lang={lang} items={recent} />
+    </div>
+  </section>
+
+  <ContactBand lang={lang} />
+</Base>

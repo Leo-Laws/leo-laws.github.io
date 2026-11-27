@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { ui, asset, type Lang } from '../i18n/ui';
+import { PERSON } from '../config';
+import { education, experience, modules, competencies, activities, profileText, facts } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title={ui.cv.title[lang]} p="cv/" current="cv">
+  <section class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <div>
+          <h1 class="page">{PERSON.name}</h1>
+          <p class="subtitle">{ui.cv.intro[lang]}</p>
+        </div>
+        <div class="cta" style="margin-top:0">
+          <a class="btn solid" href={asset(PERSON.cvPdf)}>{ui.cv.download[lang]}</a>
+        </div>
+      </div>
+      <div class="cvgrid">
+        <div>
+          <section>
+            <h2>{ui.cv.profile[lang]}</h2>
+            <p>{profileText[lang]}</p>
+          </section>
+          <section>
+            <h2>{ui.cv.education[lang]}</h2>
+            <Timeline lang={lang} items={education} />
+          </section>
+          <section>
+            <h2>{ui.cv.experience[lang]}</h2>
+            <Timeline lang={lang} items={experience} />
+          </section>
+        </div>
+        <div>
+          <section>
+            <dl class="facts">
+              {facts.slice(0, 4).map((f) => <><dt>{f.k[lang]}</dt><dd>{f.v[lang]}</dd></>)}
+            </dl>
+          </section>
+          <section>
+            <h2>{ui.cv.modules[lang]}</h2>
+            <ul class="plain">{modules.map((m) => <li lang="en">{m}</li>)}</ul>
+          </section>
+          <section>
+            <h2>{ui.cv.competencies[lang]}</h2>
+            <dl class="facts">
+              {competencies.map((c) => <><dt>{c.k[lang]}</dt><dd>{c.v[lang]}</dd></>)}
+            </dl>
+          </section>
+          <section>
+            <h2>{ui.cv.activities[lang]}</h2>
+            {activities.map((a) => <p>{a[lang]}</p>)}
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <ContactBand lang={lang} />
+</Base>

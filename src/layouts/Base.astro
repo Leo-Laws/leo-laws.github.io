@@ -1,0 +1,83 @@
+---
+import '@fontsource/figtree/400.css';
+import '@fontsource/figtree/600.css';
+import '@fontsource/figtree/800.css';
+import '../styles/global.css';
+import { ui, path, asset, other, type Lang } from '../i18n/ui';
+import { PERSON } from '../config';
+
+interface Props {
+  lang: Lang;
+  title?: string;          // titre de la page (sans le nom)
+  description?: string;
+  p?: string;              // chemin de la page sans préfixe de langue, ex. 'essays/'
+  altP?: string;           // chemin équivalent dans l'autre langue, si différent
+  current?: 'essays' | 'cv' | 'notes' | 'contact' | '';
+}
+const { lang, title, description, p = '', altP, current = '' } = Astro.props;
+const o = other(lang);
+const fullTitle = title ? `${title} | ${PERSON.name}` : `${PERSON.name} | ${lang === 'en' ? 'Tech & data law portfolio' : 'Portfolio en droit du numérique'}`;
+const desc = description ?? ui.meta.description[lang];
+const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const here = path(lang, p);
+const there = path(o, altP ?? p);
+const enUrl = site + path('en', lang === 'en' ? p : (altP ?? p));
+const frUrl = site + path('fr', lang === 'fr' ? p : (altP ?? p));
+const links = [
+  { key: 'essays', href: path(lang, 'essays/'), label: ui.nav.essays[lang] },
+  { key: 'cv', href: path(lang, 'cv/'), label: ui.nav.cv[lang] },
+  { key: 'notes', href: path(lang, 'notes/'), label: ui.nav.notes[lang] },
+  { key: 'contact', href: path(lang, 'contact/'), label: ui.nav.contact[lang] },
+];
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc}>
+  <link rel="canonical" href={site + here}>
+  <link rel="alternate" hreflang="en" href={enUrl}>
+  <link rel="alternate" hreflang="fr" href={frUrl}>
+  <link rel="alternate" hreflang="x-default" href={enUrl}>
+  <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')}>
+  <link rel="sitemap" href={asset('sitemap-index.xml')}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={site + here}>
+  <meta property="og:locale" content={lang === 'en' ? 'en_IE' : 'fr_FR'}>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <div class="lines" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href={path(lang)}>
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9.5" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+        {PERSON.name}
+      </a>
+      <nav aria-label={ui.nav.menu[lang]}>
+        <ul>
+          {links.map((l) => (
+            <li><a class="l" href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a class="lang" href={there} hreflang={o} lang={o} title={ui.nav.switchTo[lang]}>{ui.nav.switchShort[lang]}<span class="sr"> – {ui.nav.switchTo[lang]}</span></a>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <span>© {year} {PERSON.name}. {ui.footer.rights[lang]}</span>
+      <span><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a> · <a href={PERSON.linkedin}>LinkedIn</a></span>
+    </div>
+  </footer>
+</body>
+</html>

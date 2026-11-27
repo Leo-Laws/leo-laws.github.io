@@ -1,0 +1,68 @@
+# Site portfolio de Leo Coutif
+
+Site personnel bilingue (anglais / français) qui présente mes travaux de LLM aux recruteurs :
+accueil avec le plan des lignes, une page par essai, CV, veille juridique et formulaire de contact.
+
+Construit avec [Astro](https://astro.build) : un site statique, rapide, sans serveur, hébergé gratuitement sur GitHub Pages.
+
+## Lancer le site sur ton ordinateur
+
+Il faut [Node.js](https://nodejs.org) version 22 ou plus.
+
+```bash
+npm install      # une seule fois
+npm run dev      # ouvre http://localhost:4321 et se met à jour à chaque modification
+npm run build    # construit le site final dans le dossier dist/
+```
+
+## Où modifier quoi
+
+| Je veux changer… | Fichier |
+| --- | --- |
+| E-mail, LinkedIn, PDF du CV, identifiant Formspree | `src/config.ts` |
+| Les essais (résumé, plan, propositions, sources, citation) | `src/data/essays.ts` |
+| Le plan des lignes de l'accueil | `src/data/profile.ts` (`mapLines`) |
+| Faits clés, compétences, formation, expérience | `src/data/profile.ts` |
+| Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |
+| Les couleurs et la mise en page | `src/styles/global.css` |
+| Le PDF du CV | remplace `public/cv/Leo_Coutif_CV.pdf` |
+| L'adresse du site | `site.config.mjs` |
+
+Chaque texte existe en deux versions, `en` et `fr` : pense à modifier les deux.
+
+## Ajouter un article de veille
+
+1. Copie `docs/modele-article.md` dans `src/content/notes/en/` ou `src/content/notes/fr/`.
+2. Renomme-le (ex. `omnibus-ai-act.md`), remplis le titre, la date et le résumé.
+3. Passe `draft: true` à `draft: false`, puis envoie la modification sur GitHub : le site se met à jour tout seul.
+
+## Activer le formulaire de contact
+
+1. Crée un compte gratuit sur [formspree.io](https://formspree.io) et un nouveau formulaire.
+2. Copie son identifiant (la fin de l'adresse `https://formspree.io/f/XXXXXXXX`).
+3. Colle-le dans `FORMSPREE_ID` dans `src/config.ts`.
+
+Tant que l'identifiant est vide, le bouton d'envoi est désactivé et la page affiche ton e-mail.
+
+## Mettre le site en ligne sur GitHub Pages
+
+Le code est déjà dans le dépôt `Leo-Laws/leo-laws.github.io`, qui est **privé** : tant qu'il l'est, rien n'est publié.
+
+Pour mettre le site en ligne (après le 8 décembre 2026) :
+
+1. Dépôt > **Settings > General > Danger Zone > Change visibility** : passe-le en **Public**.
+2. Dépôt > **Settings > Pages > Build and deployment > Source : GitHub Actions**.
+3. Onglet **Actions** > **Deploy to GitHub Pages** > **Run workflow**.
+4. Le site est en ligne quelques minutes plus tard à **https://leo-laws.github.io**.
+   Ensuite, chaque envoi sur `main` le met à jour automatiquement.
+
+Pour un nom de domaine personnel (ex. `leocoutif.com`) : achète-le, ajoute-le dans **Settings > Pages > Custom domain**,
+puis mets la même adresse dans `SITE_URL`.
+
+## À vérifier avant de rendre le site public (après le 8 décembre 2026)
+
+- [ ] Les essais ont été rendus : les citations peuvent être en ligne sans risque de correspondance Turnitin.
+- [ ] Les citations correspondent bien aux versions rendues (surtout l'essai Digital Fairness Act).
+- [ ] Le PDF du CV : il contient ton adresse postale et ton numéro de téléphone. Remplace-le par une version sans, si tu préfères.
+- [ ] Formspree est configuré, ou tu acceptes que la page Contact renvoie vers ton e-mail.
+- [ ] Les notes obtenues aux essais, si tu veux les afficher une fois publiées.

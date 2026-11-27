@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, path } from '../i18n/ui';
+---
+<Base lang="en" title={ui.notFound.title.en}>
+  <section class="band">
+    <div class="wrap">
+      <h1 class="page">{ui.notFound.title.en}</h1>
+      <p class="subtitle"><a href={path('en')}>{ui.notFound.text.en}</a></p>
+      <p class="subtitle" lang="fr"><a href={path('fr')}>{ui.notFound.text.fr}</a></p>
+    </div>
+  </section>
+</Base>

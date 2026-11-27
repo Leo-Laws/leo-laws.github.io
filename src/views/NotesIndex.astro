@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { ui, path, type Lang } from '../i18n/ui';
+import { getNotes, formatDate } from '../data/notes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const notes = getNotes(lang);
+---
+<Base lang={lang} title={ui.notes.title[lang]} p="notes/" current="notes">
+  <section class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <h1 class="page">{ui.notes.title[lang]}</h1>
+        <p>{ui.notes.intro[lang]}</p>
+      </div>
+      {notes.length === 0 ? (
+        <p class="empty">{ui.notes.empty[lang]}</p>
+      ) : (
+        <ul class="notes">
+          {notes.map((n) => (
+            <li>
+              <a href={path(lang, `notes/${n.slug}/`)}>
+                <time datetime={n.date}>{formatDate(n.date, lang)}</time>
+                <h3>{n.title}</h3>
+                {n.summary && <p style="margin:6px 0 0;color:var(--muted)">{n.summary}</p>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <ContactBand lang={lang} />
+</Base>

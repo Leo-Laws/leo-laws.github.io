@@ -1,0 +1,18 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { skills } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="sechead">
+  <h2>{ui.skills.title[lang]}</h2>
+  <p>{ui.skills.intro[lang]}</p>
+</div>
+<div class="scroll">
+  <table class="stack">
+    <thead><tr><th>{ui.skills.skill[lang]}</th><th>{ui.skills.where[lang]}</th></tr></thead>
+    <tbody>
+      {skills.map((r) => <tr><td>{r.s[lang]}</td><td>{r.w[lang]}</td></tr>)}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,21 @@
+---
+import { ui, path, type Lang } from '../i18n/ui';
+import { PERSON } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="band contact" aria-labelledby="band-title">
+  <div class="wrap">
+    <div>
+      <h2 id="band-title">{ui.contact.band[lang]}</h2>
+      <p>{ui.contact.bandText[lang]}</p>
+    </div>
+    <div>
+      <div class="cta">
+        <a class="btn solid" href={path(lang, 'contact/')}>{ui.nav.contact[lang]}</a>
+        <a class="btn" href={PERSON.linkedin}>LinkedIn</a>
+      </div>
+      <p class="mail">{PERSON.email}<br>{PERSON.linkedinLabel}</p>
+    </div>
+  </div>
+</section>

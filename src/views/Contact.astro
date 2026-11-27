@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { PERSON, FORMSPREE_ID } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const active = FORMSPREE_ID.trim().length > 0;
+const endpoint = active ? `https://formspree.io/f/${FORMSPREE_ID.trim()}` : '';
+---
+<Base lang={lang} title={ui.contact.title[lang]} p="contact/" current="contact">
+  <section class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <h1 class="page">{ui.contact.title[lang]}</h1>
+        <p>{ui.contact.intro[lang]}</p>
+      </div>
+      <div class="formgrid">
+        <form id="contact-form" action={endpoint || undefined} method="POST" data-active={active ? '1' : '0'}
+          data-ok={ui.contact.ok[lang]} data-fail={`${ui.contact.fail[lang]} ${PERSON.email}.`} data-sending={ui.contact.sending[lang]}>
+          <label for="f-name">{ui.contact.name[lang]}<input id="f-name" name="name" autocomplete="name" required></label>
+          <label for="f-email">{ui.contact.emailField[lang]}<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="f-org">{ui.contact.org[lang]}<input id="f-org" name="organisation" autocomplete="organization"></label>
+          <label for="f-msg">{ui.contact.message[lang]}<textarea id="f-msg" name="message" required></textarea></label>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div><button class="btn solid" id="f-send" type="submit" disabled={!active}>{ui.contact.send[lang]}</button></div>
+          <p class="status" id="f-status" role="status" aria-live="polite">{!active && `${ui.contact.off[lang]} ${PERSON.email}.`}</p>
+        </form>
+        <div class="side">
+          <h2 class="h4">{ui.contact.direct[lang]}</h2>
+          <dl>
+            <dt>E-mail</dt><dd><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a></dd>
+            <dt>LinkedIn</dt><dd><a href={PERSON.linkedin}>{PERSON.linkedinLabel}</a></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('f-status');
+  const send = document.getElementById('f-send') as HTMLButtonElement | null;
+  if (form && status && send && form.dataset.active === '1') {
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      status.className = 'status';
+      status.textContent = form.dataset.sending ?? '';
+      send.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.className = 'status ok';
+        status.textContent = form.dataset.ok ?? '';
+      } catch {
+        status.className = 'status err';
+        status.textContent = form.dataset.fail ?? '';
+      } finally {
+        send.disabled = false;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../i18n/ui';
+import type { TimelineItem } from '../data/profile';
+interface Props { lang: Lang; items: TimelineItem[] }
+const { lang, items } = Astro.props;
+---
+<ul class="time">
+  {items.map((t) => (
+    <li>
+      <b>{t.when}</b>
+      <div>
+        <strong>{t.what[lang]}</strong>
+        <p class="where">{t.where[lang]}</p>
+        <p>{t.detail[lang]}</p>
+      </div>
+    </li>
+  ))}
+</ul>

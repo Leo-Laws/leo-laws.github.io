@@ -1,0 +1,21 @@
+---
+import { ui, path, type Lang } from '../i18n/ui';
+import { essays } from '../data/essays';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<ol class="route">
+  {essays.map((e) => (
+    <li class="stop" id={e.slug} style={`--c:var(--${e.line})`}>
+      <div class="meta">
+        <span class={`badge ${e.line}`} style={`--c:var(--${e.line})`}>{e.badge[lang]}</span>
+        <span>{e.module} ({e.code})</span>
+        <span>{e.kind[lang]}</span>
+      </div>
+      <h3><a href={path(lang, `essays/${e.slug}/`)}>{e.title}</a></h3>
+      {lang === 'fr' && <p class="subtitle">{e.titleFr}</p>}
+      <p class="teaser">{e.teaser[lang]}</p>
+      <a class="more" href={path(lang, `essays/${e.slug}/`)}>{ui.essays.read[lang]}<span class="sr">: {e.title}</span></a>
+    </li>
+  ))}
+</ol>
