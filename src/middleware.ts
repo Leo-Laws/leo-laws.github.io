@@ -3,13 +3,14 @@ import { defineMiddleware } from 'astro:middleware';
 // Typographie française : espace insécable avant « : ; ! ? » » et après « « »,
 // pour qu'un deux-points ne se retrouve jamais seul en début de ligne ; de même
 // dans les nombres (« 7 000 ») et avant « € » et « % » (« 3 630 € », « 53 % »).
-// Ne modifie que les espaces du texte des pages /fr/, jamais les mots ni le code.
+// Ne modifie que les espaces du texte des pages /fr/, jamais les mots ni le code,
+// ni le <title> (balises d'en-tête laissées telles quelles).
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const NBSP = '\u00a0';
 
 function frTypo(html: string): string {
   return html
-    .split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/i)
+    .split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>)/i)
     .map((part, i) =>
       i % 2 === 1
         ? part
