@@ -19,8 +19,8 @@ const { items, level = 3 } = Astro.props;
 const H = level === 2 ? 'h2' : 'h3';
 ---
 <ol class="entries">
-  {items.map((it) => (
-    <li class="entry grid" id={it.id}>
+  {items.map((it, i) => (
+    <li class="entry grid" id={it.id} data-reveal style={`--d:${Math.min(i, 3)}`}>
       <div class="meta l">
         {it.label && <span class="kicker" lang={it.labelLang}>{it.label}</span>}
         {it.meta?.map((m) => <span lang={m.lang}>{m.text}</span>)}

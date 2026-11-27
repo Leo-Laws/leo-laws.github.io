@@ -1,10 +1,11 @@
 import { defineMiddleware } from 'astro:middleware';
 
 // Typographie française : espace insécable avant « : ; ! ? » » et après « « »,
-// pour qu'un deux-points ne se retrouve jamais seul en début de ligne.
+// pour qu'un deux-points ne se retrouve jamais seul en début de ligne ; de même
+// dans les nombres (« 7 000 ») et avant « € » et « % » (« 3 630 € », « 53 % »).
 // Ne modifie que les espaces du texte des pages /fr/, jamais les mots ni le code.
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const NBSP = ' ';
+const NBSP = '\u00a0';
 
 function frTypo(html: string): string {
   return html
@@ -13,7 +14,11 @@ function frTypo(html: string): string {
       i % 2 === 1
         ? part
         : part.replace(/>([^<]+)</g, (_m, text: string) =>
-            '>' + text.replace(/ ([:;!?»])/g, NBSP + '$1').replace(/« /g, '«' + NBSP) + '<'),
+            '>' + text
+              .replace(/ ([:;!?»])/g, NBSP + '$1')
+              .replace(/« /g, '«' + NBSP)
+              .replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NBSP)
+              .replace(/(\d) ([€%])/g, '$1' + NBSP + '$2') + '<'),
     )
     .join('');
 }

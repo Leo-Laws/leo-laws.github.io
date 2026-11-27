@@ -27,7 +27,10 @@ npm run build    # construit le site final dans le dossier dist/
 | Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |
 | Les couleurs et la mise en page | `src/styles/global.css` (les couleurs sont en tête de fichier) |
 | Les polices | `src/layouts/Base.astro` (auto-hébergées avec `@fontsource`) |
-| La photo de l'accueil | ajoute `public/photo.jpg` (format portrait, 4:5) ; sans photo, un monogramme « LC » s'affiche |
+| La photo de l'accueil | remplace `public/photo.jpg` (format portrait 4:5, idéalement 1 000 px de large ou plus) ; sans ce fichier, un monogramme « LC » s'affiche |
+| Les graphiques des projets et du CV | `src/data/charts.ts` (chaque chiffre y est recopié tel quel depuis les données) |
+| Les images des projets et les diplômes | `src/data/media.ts` et les fichiers dans `src/assets/media/` (optimisés automatiquement au build) |
+| Les animations | `src/styles/global.css`, section 14 ; elles se coupent d'elles-mêmes si le système demande de réduire les animations |
 | Le PDF du CV | remplace `public/cv/Leo_Coutif_CV.pdf` |
 | L'adresse du site | `site.config.mjs` |
 

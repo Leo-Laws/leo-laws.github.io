@@ -7,7 +7,7 @@ const { lang, class: cls } = Astro.props;
 ---
 <section class:list={['wrap', cls]} aria-labelledby="facts-title">
   <h2 class="sr" id="facts-title">{ui.home.facts[lang]}</h2>
-  <dl class="facts">
+  <dl class="facts" data-reveal>
     {facts.slice(0, 4).map((f) => (
       <div class="fact">
         <dt class="label">{f.k[lang]}</dt>

@@ -121,6 +121,8 @@ export const ui = {
     prev: { en: 'Previous project', fr: 'Projet précédent' },
     next: { en: 'Next project', fr: 'Projet suivant' },
     details: { en: 'About this project', fr: 'À propos de ce projet' },
+    figures: { en: 'In figures', fr: 'En chiffres' },
+    images: { en: 'Images from the project', fr: 'Images du projet' },
   },
   skills: {
     title: { en: 'What I bring to a tech law team', fr: 'Ce que j’apporte à une équipe de droit du numérique' },
@@ -146,6 +148,10 @@ export const ui = {
     seeProjects: { en: 'See the projects from these years', fr: 'Voir les projets de ces années' },
     teaser: { en: 'Education and experience', fr: 'Formation et expérience' },
     teaserLink: { en: 'Full CV', fr: 'CV complet' },
+    ielts: { en: 'English level', fr: 'Niveau d’anglais' },
+    diplomas: { en: 'Diplomas', fr: 'Diplômes' },
+    masked: { en: 'Personal details and signatures are masked. Select a diploma to see it in full size.', fr: 'Données personnelles et signatures masquées. Choisissez un diplôme pour l’afficher en grand.' },
+    fullSize: { en: 'full size', fr: 'en grand' },
   },
   notes: {
     title: { en: 'Notes', fr: 'Veille' },

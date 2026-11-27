@@ -46,6 +46,7 @@ const year = new Date().getFullYear();
 <html lang={lang}>
 <head>
   <meta charset="utf-8">
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={desc}>
@@ -89,5 +90,23 @@ const year = new Date().getFullYear();
       <p class="foot-links"><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a><a href={PERSON.linkedin}>LinkedIn</a></p>
     </div></div>
   </footer>
+  <script>
+    // Apparition en douceur des blocs marqués data-reveal, une seule fois, à l'entrée dans l'écran.
+    // Sans IntersectionObserver ou si l'utilisateur réduit les animations : tout s'affiche aussitôt.
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+      items.forEach((el) => io.observe(el));
+      // Impression : tout afficher
+      window.addEventListener('beforeprint', () => items.forEach((el) => el.classList.add('in')));
+    }
+  </script>
 </body>
 </html>

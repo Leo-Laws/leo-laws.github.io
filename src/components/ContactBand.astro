@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <section class="band-contact" aria-labelledby="band-title">
-  <div class="wrap grid">
+  <div class="wrap grid" data-reveal>
     <h2 class="l" id="band-title">{ui.contact.band[lang]}</h2>
     <div class="r">
       <p>{ui.contact.bandText[lang]}</p>

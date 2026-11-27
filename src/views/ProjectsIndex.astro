@@ -19,7 +19,7 @@ const groups = [
   {groups.map((g) => (
     <section class="sec" aria-labelledby={`${g.id}-title`}>
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <h2 id={`${g.id}-title`}>{g.title}</h2>
         </div>
         <ProjectList lang={lang} items={g.items} />

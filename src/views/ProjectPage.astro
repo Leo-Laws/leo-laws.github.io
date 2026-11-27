@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Arrow from '../components/Arrow.astro';
+import Chart from '../components/Chart.astro';
+import Gallery from '../components/Gallery.astro';
+import { projectCharts } from '../data/charts';
+import { projectMedia } from '../data/media';
 import { ui, path, type Lang } from '../i18n/ui';
 import { orgLang } from '../lib/lang';
 import { projects, type Project } from '../data/projects';
@@ -12,6 +16,8 @@ const prev = projects[i - 1];
 const next = projects[i + 1];
 const group = p.group === 'work' ? ui.projects.work[lang] : ui.projects.university[lang];
 const tools = p.tools.map((t) => (typeof t === 'string' ? t : t[lang])).join(', ');
+const charts = projectCharts[p.slug] ?? [];
+const media = projectMedia[p.slug] ?? [];
 ---
 <Base lang={lang} title={p.title[lang]} description={p.teaser[lang]} p={`projects/${p.slug}/`} current="projects">
   <article>
@@ -43,7 +49,7 @@ const tools = p.tools.map((t) => (typeof t === 'string' ? t : t[lang])).join(', 
           <p>{p.context[lang]}</p>
 
           {p.quote && (
-            <figure class="pull">
+            <figure class="pull" data-reveal>
               <blockquote lang="fr"><p>«&nbsp;{p.quote.fr}&nbsp;»</p></blockquote>
               <figcaption>
                 {lang === 'en' && <span class="tr">“{p.quote.en}”</span>}
@@ -54,9 +60,17 @@ const tools = p.tools.map((t) => (typeof t === 'string' ? t : t[lang])).join(', 
 
           <h2>{ui.projects.did[lang]}</h2>
           <ul>{p.actions[lang].map((a) => <li>{a}</li>)}</ul>
+          {media.length > 0 && <Gallery lang={lang} items={media} />}
 
           <h2>{ui.projects.results[lang]}</h2>
           <ul>{p.results[lang].map((r) => <li>{r}</li>)}</ul>
+
+          {charts.length > 0 && (
+            <section class="figures" aria-labelledby="figures-title">
+              <h2 id="figures-title">{ui.projects.figures[lang]}</h2>
+              {charts.map((c) => <Chart chart={c} lang={lang} />)}
+            </section>
+          )}
 
           <section class="callout" aria-labelledby="why-title">
             <h2 class="kicker" id="why-title">{ui.projects.why[lang]}</h2>

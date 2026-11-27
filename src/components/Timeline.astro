@@ -8,7 +8,7 @@ const { lang, items, axis = false } = Astro.props;
 {axis ? (
   <ol class="rows">
     {items.map((t) => (
-      <li class="row grid">
+      <li class="row grid" data-reveal>
         <p class="when l">{t.when}</p>
         <div class="r">
           <h3>{t.what[lang]}</h3>

@@ -45,7 +45,7 @@ const en = enOn(lang);
           <h2>{ui.essays.argument[lang]}</h2>
           {e.summary[lang].map((para) => <p>{para}</p>)}
 
-          <figure class="pull">
+          <figure class="pull" data-reveal>
             <blockquote lang="en"><p>“{e.quote}”</p></blockquote>
             <figcaption>{e.quoteFrom[lang]}{lang === 'fr' ? ` · ${ui.essays.quoteNote.fr}` : ''}</figcaption>
           </figure>
