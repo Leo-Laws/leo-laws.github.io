@@ -13,7 +13,8 @@ import certColumbia from '../assets/media/certificate-columbia.jpg';
    Pas de capture interne de la SNCF ou de COGEP (données d'employeur et de clients),
    pas de personne tierce reconnaissable. Diplômes et certificats (ancien site, puis envoyés
    par Leo) : date et lieu de naissance, numéros d'identification et de diplôme, QR code
-   et signatures masqués avant publication ; seules les versions masquées sont ici. */
+   et signatures masqués avant publication, ainsi que, à la demande de Leo, les mentions
+   « One Skill Retake » du relevé IELTS ; seules les versions masquées sont ici. */
 
 export interface Media { src: ImageMetadata; alt: T; caption: T }
 
@@ -50,7 +51,7 @@ export const diplomas: Media[] = [
   },
   {
     src: diplomaIelts,
-    alt: { en: 'IELTS Academic Test Report Form showing the band scores, with identification numbers and date of birth masked', fr: 'Relevé de résultats IELTS Academic avec les scores, numéros d’identification et date de naissance masqués' },
+    alt: { en: 'IELTS Academic Test Report Form showing the band scores, with identification numbers, date of birth and administrative notes masked', fr: 'Relevé de résultats IELTS Academic avec les scores, numéros d’identification, date de naissance et mentions administratives masqués' },
     caption: {
       en: 'IELTS Academic Test Report Form: overall band 6.5 (CEFR B2), test of March 2026',
       fr: 'Relevé de résultats IELTS Academic : score global 6.5 (niveau B2), test de mars 2026',

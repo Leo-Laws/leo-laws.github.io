@@ -240,6 +240,8 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
 @media (min-width: 640px) {
   .hero .grid > .hero-text { grid-column: 1 / 8; }
   .hero .grid > .portrait { grid-column: 8 / 13; order: 0; width: auto; margin: 0; }
+  /* photo de petite définition : taille réduite, calée sur le bord droit de la grille */
+  .hero .grid > .portrait.photo { width: clamp(160px, 17vw, 220px); justify-self: end; }
   .monogram { font-size: clamp(72px, 8.6vw, 124px); }
 }
 

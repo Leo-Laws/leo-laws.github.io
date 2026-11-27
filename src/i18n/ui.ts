@@ -150,7 +150,7 @@ export const ui = {
     teaserLink: { en: 'Full CV', fr: 'CV complet' },
     ielts: { en: 'English level', fr: 'Niveau d’anglais' },
     diplomas: { en: 'Diplomas and certificates', fr: 'Diplômes et certificats' },
-    masked: { en: 'Personal details, identification numbers and signatures are masked. Select a document to see it in full size.', fr: 'Données personnelles, numéros d’identification et signatures masqués. Choisissez un document pour l’afficher en grand.' },
+    masked: { en: 'Personal details, identification numbers, signatures and some administrative notes are masked. Select a document to see it in full size.', fr: 'Données personnelles, numéros d’identification, signatures et certaines mentions administratives masqués. Choisissez un document pour l’afficher en grand.' },
     fullSize: { en: 'full size', fr: 'en grand' },
   },
   notes: {

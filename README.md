@@ -27,7 +27,7 @@ npm run build    # construit le site final dans le dossier dist/
 | Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |
 | Les couleurs et la mise en page | `src/styles/global.css` (les couleurs sont en tête de fichier) |
 | Les polices | `src/layouts/Base.astro` (auto-hébergées avec `@fontsource`) |
-| La photo de l'accueil | remplace `public/photo.jpg` (format portrait 4:5, idéalement 1 000 px de large ou plus) ; sans ce fichier, un monogramme « LC » s'affiche |
+| La photo de l'accueil | remplace `public/photo.jpg` (format portrait 4:5) ; elle s'affiche à 220 px de large au plus (règle `.portrait.photo` de `global.css`), donc 440 px de large suffisent pour qu'elle reste nette sur les écrans haute densité ; avec une photo plus grande, cette largeur peut être augmentée ; sans ce fichier, un monogramme « LC » s'affiche |
 | Les graphiques des projets et du CV | `src/data/charts.ts` (chaque chiffre y est recopié tel quel depuis les données) |
 | Les images des projets et les diplômes | `src/data/media.ts` et les fichiers dans `src/assets/media/` (optimisés automatiquement au build) |
 | Les animations | `src/styles/global.css`, section 14 ; elles se coupent d'elles-mêmes si le système demande de réduire les animations |

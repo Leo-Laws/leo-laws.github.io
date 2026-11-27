@@ -1,5 +1,6 @@
 ---
 // Emplacement photo : affiche public/photo.jpg s'il existe, sinon le monogramme « LC ».
+// La photo actuelle fait 314 x 392 px : elle est affichée à 220 px de large au plus pour rester nette.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ui, asset, type Lang } from '../i18n/ui';
@@ -11,7 +12,7 @@ const initials = PERSON.name.split(/\s+/).map((w) => w[0]).join('').toUpperCase(
 ---
 {hasPhoto ? (
   <figure class="portrait photo">
-    <img src={asset('photo.jpg')} alt={`${ui.hero.photoAlt[lang]} ${PERSON.name}`} width="800" height="1000" fetchpriority="high">
+    <img src={asset('photo.jpg')} alt={`${ui.hero.photoAlt[lang]} ${PERSON.name}`} width="314" height="392" fetchpriority="high">
   </figure>
 ) : (
   <div class="portrait" aria-hidden="true">
