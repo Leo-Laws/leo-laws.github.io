@@ -17,9 +17,9 @@ const items = notes.map((n) => ({
 <Base lang={lang} title={ui.notes.title[lang]} p="notes/" current="notes">
   <header class="wrap grid page-head">
     <h1>{ui.notes.title[lang]}</h1>
-    <div class="intro"><p>{ui.notes.intro[lang]}</p></div>
+    <p class="intro">{ui.notes.intro[lang]}</p>
   </header>
-  <div class="wrap list-sec">
+  <div class="wrap">
     {notes.length === 0 ? (
       <div class="grid"><p class="empty">{ui.notes.empty[lang]}</p></div>
     ) : (

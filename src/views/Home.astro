@@ -9,7 +9,8 @@ import Timeline from '../components/Timeline.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Arrow from '../components/Arrow.astro';
 import { projects, featuredProjects } from '../data/projects';
-import { ui, path, type Lang } from '../i18n/ui';
+import { ui, path, asset, type Lang } from '../i18n/ui';
+import { enOn } from '../lib/lang';
 import { PERSON } from '../config';
 import { education, experience } from '../data/profile';
 interface Props { lang: Lang }
@@ -22,11 +23,12 @@ const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === 
   <section class="hero">
     <div class="wrap grid">
       <div class="hero-text">
+        <p class="kicker" lang={enOn(lang)}>{ui.hero.kicker[lang]}</p>
         <h1 class="display">{PERSON.name}</h1>
-        <p class="lead">{ui.hero.lead[lang]}</p>
+        <p class="tagline">{ui.hero.tagline[lang]}</p>
         <div class="cta">
           <a class="btn solid" href={path(lang, 'contact/')}>{ui.hero.contact[lang]}</a>
-          <a class="btn" href={path(lang, 'cv/')}>{ui.hero.cv[lang]}</a>
+          <a class="btn" href={asset(PERSON.cvPdf)}>{ui.hero.download[lang]}</a>
         </div>
       </div>
       <Portrait lang={lang} />
@@ -39,37 +41,39 @@ const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === 
   <!-- 3. Sélection de travaux -->
   <section class="sec" aria-labelledby="writing-title">
     <div class="wrap">
-      <div class="sec-head grid">
-        <h2 class="l" id="writing-title">{ui.home.writing[lang]}</h2>
-        <div class="intro r">
-          <p>{ui.essays.intro[lang]}</p>
-          <a class="more" href={path(lang, 'essays/')}>{ui.essays.all[lang]}<Arrow /></a>
+      <div class="sec-head">
+        <div>
+          <h2 id="writing-title">{ui.home.writing[lang]}</h2>
+          <p class="intro">{ui.home.writingIntro[lang]}</p>
         </div>
+        <a class="more" href={path(lang, 'essays/')}>{ui.essays.all[lang]}<Arrow /></a>
       </div>
-      <EssayList lang={lang} />
+      <EssayList lang={lang} compact />
     </div>
   </section>
 
   <!-- 4. Avant le droit -->
   <section class="sec" aria-labelledby="before-title">
     <div class="wrap">
-      <div class="sec-head grid">
-        <h2 class="l" id="before-title">{ui.home.before[lang]}</h2>
-        <div class="intro r">
-          <p>{ui.projects.homeIntro[lang]}</p>
-          <a class="more" href={path(lang, 'projects/')}>{ui.projects.all[lang]}<Arrow /></a>
+      <div class="sec-head">
+        <div>
+          <h2 id="before-title">{ui.home.before[lang]}</h2>
+          <p class="intro">{ui.projects.homeIntro[lang]}</p>
         </div>
+        <a class="more" href={path(lang, 'projects/')}>{ui.projects.all[lang]}<Arrow /></a>
       </div>
-      <ProjectList lang={lang} items={featured} />
+      <ProjectList lang={lang} items={featured} compact />
     </div>
   </section>
 
   <!-- 5. Compétences, parcours -->
   <section class="sec" aria-labelledby="skills-title">
     <div class="wrap">
-      <div class="sec-head grid">
-        <h2 class="l" id="skills-title">{ui.skills.title[lang]}</h2>
-        <div class="intro r"><p>{ui.skills.intro[lang]}</p></div>
+      <div class="sec-head">
+        <div>
+          <h2 id="skills-title">{ui.skills.title[lang]}</h2>
+          <p class="intro">{ui.skills.intro[lang]}</p>
+        </div>
       </div>
       <SkillsTable lang={lang} />
     </div>
@@ -77,12 +81,12 @@ const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === 
 
   <section class="sec" aria-labelledby="path-title">
     <div class="wrap">
-      <div class="sec-head grid">
-        <h2 class="l" id="path-title">{ui.cv.teaser[lang]}</h2>
-        <div class="intro r">
-          <p>{ui.cv.intro[lang]}</p>
-          <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}<Arrow /></a>
+      <div class="sec-head">
+        <div>
+          <h2 id="path-title">{ui.cv.teaser[lang]}</h2>
+          <p class="intro">{ui.cv.intro[lang]}</p>
         </div>
+        <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}<Arrow /></a>
       </div>
       <Timeline lang={lang} items={recent} axis />
     </div>

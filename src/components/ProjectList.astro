@@ -2,9 +2,10 @@
 import EntryList from './EntryList.astro';
 import { path, type Lang } from '../i18n/ui';
 import { orgLang } from '../lib/lang';
+import { firstSentence } from '../lib/text';
 import type { Project } from '../data/projects';
-interface Props { lang: Lang; items: Project[]; level?: 2 | 3 }
-const { lang, items, level = 3 } = Astro.props;
+interface Props { lang: Lang; items: Project[]; level?: 2 | 3; compact?: boolean }
+const { lang, items, level = 3, compact = false } = Astro.props;
 const entries = items.map((p) => ({
   id: p.slug,
   href: path(lang, `projects/${p.slug}/`),
@@ -12,7 +13,7 @@ const entries = items.map((p) => ({
   labelLang: orgLang(p.org, lang),
   meta: [{ text: p.when[lang] }],
   title: p.title[lang],
-  text: p.teaser[lang],
+  text: compact ? firstSentence(p.teaser[lang]) : p.teaser[lang],
 }));
 ---
 <EntryList items={entries} level={level} />

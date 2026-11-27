@@ -9,10 +9,10 @@ const { lang } = Astro.props;
 <Base lang={lang} title={ui.essays.title[lang]} p="essays/" current="essays">
   <header class="wrap grid page-head">
     <h1>{ui.essays.title[lang]}</h1>
-    <div class="intro"><p>{ui.essays.intro[lang]}</p></div>
+    <p class="intro">{ui.essays.intro[lang]}</p>
   </header>
-  <div class="wrap list-sec">
-    <EssayList lang={lang} level={2} withKind />
+  <div class="wrap">
+    <EssayList lang={lang} level={2} />
   </div>
   <ContactBand lang={lang} />
 </Base>

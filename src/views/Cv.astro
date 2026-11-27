@@ -14,11 +14,9 @@ const { lang } = Astro.props;
   <header class="wrap grid page-head">
     <p class="kicker">{ui.cv.title[lang]}</p>
     <h1>{PERSON.name}</h1>
-    <div class="intro">
-      <p>{ui.cv.intro[lang]}</p>
-      <div class="cta">
-        <a class="btn solid" href={asset(PERSON.cvPdf)}>{ui.cv.download[lang]}</a>
-      </div>
+    <p class="intro">{ui.cv.intro[lang]}</p>
+    <div class="cta">
+      <a class="btn solid" href={asset(PERSON.cvPdf)}>{ui.cv.download[lang]}</a>
     </div>
   </header>
 

@@ -44,10 +44,17 @@ export const ui = {
     cv: { en: 'View my CV', fr: 'Voir mon CV' },
     contact: { en: 'Get in touch', fr: 'Me contacter' },
     photoAlt: { en: 'Portrait of', fr: 'Portrait de' },
+    kicker: { en: 'LLM International Business Law · University College Cork', fr: 'LLM International Business Law · University College Cork' },
+    tagline: {
+      en: 'Tech, data and digital regulation. Seeking a summer 2027 legal internship.',
+      fr: 'Droit du numérique, des données et de la régulation tech. Je recherche un stage juridique pour l’été 2027.',
+    },
+    download: { en: 'Download CV', fr: 'Télécharger le CV' },
   },
   home: {
     facts: { en: 'Key facts', fr: 'En bref' },
     writing: { en: 'Selected writing', fr: 'Sélection de travaux' },
+    writingIntro: { en: 'LLM coursework, University College Cork, 2026.', fr: 'Travaux de LLM, University College Cork, 2026.' },
     before: { en: 'Before law', fr: 'Avant le droit' },
   },
   map: {

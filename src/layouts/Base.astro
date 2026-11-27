@@ -68,7 +68,7 @@ const year = new Date().getFullYear();
 <body>
   <a class="skip" href="#main">{ui.nav.skip[lang]}</a>
   <header class="site-head">
-    <div class="wrap head-in">
+    <div class="wrap"><div class="head-in">
       <a class="brand" href={path(lang)}>{PERSON.name}</a>
       <nav class="site-nav" aria-label={ui.nav.menu[lang]}>
         <ul>
@@ -78,16 +78,16 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
       <a class="lang" href={there} hreflang={o} lang={o} title={ui.nav.switchTo[lang]}>{ui.nav.switchShort[lang]}<span class="sr"> – {ui.nav.switchTo[lang]}</span></a>
-    </div>
+    </div></div>
   </header>
   <main id="main" tabindex="-1">
     <slot />
   </main>
   <footer class="site-foot">
-    <div class="wrap foot-in">
+    <div class="wrap"><div class="foot-in">
       <p>© {year} {PERSON.name}. {ui.footer.rights[lang]}</p>
       <p class="foot-links"><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a><a href={PERSON.linkedin}>LinkedIn</a></p>
-    </div>
+    </div></div>
   </footer>
 </body>
 </html>

@@ -14,13 +14,13 @@ const groups = [
 <Base lang={lang} title={ui.projects.title[lang]} description={ui.projects.intro[lang]} p="projects/" current="projects">
   <header class="wrap grid page-head">
     <h1>{ui.projects.title[lang]}</h1>
-    <div class="intro"><p>{ui.projects.intro[lang]}</p></div>
+    <p class="intro">{ui.projects.intro[lang]}</p>
   </header>
   {groups.map((g) => (
     <section class="sec" aria-labelledby={`${g.id}-title`}>
       <div class="wrap">
-        <div class="sec-head grid">
-          <h2 class="l" id={`${g.id}-title`}>{g.title}</h2>
+        <div class="sec-head">
+          <h2 id={`${g.id}-title`}>{g.title}</h2>
         </div>
         <ProjectList lang={lang} items={g.items} />
       </div>
