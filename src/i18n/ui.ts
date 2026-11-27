@@ -183,10 +183,13 @@ export const ui = {
     ok: { en: 'Thank you, your message has been sent.', fr: 'Merci, votre message a bien été envoyé.' },
     fail: { en: 'The message could not be sent. Please email me directly at', fr: 'Le message n’a pas pu être envoyé. Écrivez-moi directement à' },
     off: { en: 'The form is not active yet. Please email me directly at', fr: 'Le formulaire n’est pas encore actif. Écrivez-moi directement à' },
+    privacy: { en: 'Your details are used only to reply to you. More in the', fr: 'Vos coordonnées servent uniquement à vous répondre. Plus de détails dans les' },
+    privacyLink: { en: 'legal notice and privacy page', fr: 'mentions légales' },
     direct: { en: 'Or directly', fr: 'Ou directement' },
   },
   footer: {
     rights: { en: 'Summaries of my own LLM coursework, University College Cork.', fr: 'Synthèses de mes propres travaux de LLM, University College Cork.' },
+    legal: { en: 'Legal notice and privacy', fr: 'Mentions légales et confidentialité' },
   },
   notFound: {
     title: { en: 'Page not found', fr: 'Page introuvable' },

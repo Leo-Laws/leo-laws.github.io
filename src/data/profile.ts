@@ -31,6 +31,15 @@ export const education: TimelineItem[] = [
     },
   },
   {
+    when: '2025 – 2026',
+    what: { en: 'English language studies', fr: 'Études d’anglais' },
+    where: { en: 'UCC Language Centre, Cork, Ireland', fr: 'UCC Language Centre, Cork, Irlande' },
+    detail: {
+      en: 'The English language school of University College Cork, from September 2025 to spring 2026, after moving to Ireland and before starting the LLM.',
+      fr: 'L’école de langue de University College Cork, de septembre 2025 au printemps 2026, après mon installation en Irlande et avant le LLM.',
+    },
+  },
+  {
     when: '2025',
     what: { en: 'Certificate, Learning AI Through Visualization', fr: 'Certificat « Learning AI Through Visualization »' },
     where: { en: 'Columbia University (Columbia+), online', fr: 'Columbia University (Columbia+), en ligne' },
@@ -60,6 +69,15 @@ export const education: TimelineItem[] = [
 ];
 
 export const experience: TimelineItem[] = [
+  {
+    when: '2026',
+    what: { en: 'Seasonal hospitality work', fr: 'Emplois saisonniers en restauration' },
+    where: { en: 'Costa Coffee, Brasserie du Château (Maffliers, France) and other establishments', fr: 'Costa Coffee, Brasserie du Château (Maffliers, France) et d’autres établissements' },
+    detail: {
+      en: 'Summer work from May to July 2026 in several restaurants and cafés, including Costa Coffee and the Brasserie du Château in Maffliers, France, between the language course and the start of the LLM.',
+      fr: 'Travail d’été de mai à juillet 2026 dans plusieurs établissements de restauration, dont Costa Coffee et la Brasserie du Château à Maffliers, entre les cours d’anglais et l’entrée en LLM.',
+    },
+  },
   {
     when: '2023 – 2025',
     what: { en: 'Fleet Manager and CSR Compliance (apprenticeship)', fr: 'Gestionnaire de flotte et conformité RSE (alternance)' },

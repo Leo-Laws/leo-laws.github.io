@@ -87,7 +87,7 @@ const year = new Date().getFullYear();
   <footer class="site-foot">
     <div class="wrap"><div class="foot-in">
       <p>© {year} {PERSON.name}. {ui.footer.rights[lang]}</p>
-      <p class="foot-links"><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a><a href={PERSON.linkedin}>LinkedIn</a></p>
+      <p class="foot-links"><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a><a href={PERSON.linkedin}>LinkedIn</a><a href={path(lang, 'legal/')}>{ui.footer.legal[lang]}</a></p>
     </div></div>
   </footer>
   <script>

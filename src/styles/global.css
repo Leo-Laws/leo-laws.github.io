@@ -459,6 +459,8 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
   background: var(--bg); border: 1px solid var(--field); border-radius: 0;
 }
 .form textarea { min-height: 190px; resize: vertical; }
+.form .fine { margin: -6px 0 0; font-size: 13.5px; color: var(--muted); }
+.legal-updated { margin: 0; padding-block: 24px clamp(80px, 10vw, 140px); border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
 .form input:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
 .status { min-height: 1.6em; margin: 0; font-size: 15px; }
 .status.ok { color: var(--accent); }
@@ -568,7 +570,9 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
 
 .gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px var(--gap); max-width: none; margin: 32px 0 40px; }
 .gallery figure, .diplomas figure { margin: 0; }
-.gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); }
+.gallery a { display: block; overflow: hidden; border: 1px solid var(--rule); }
+.gallery a:hover { border-color: var(--accent); }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--surface); }
 .gallery.single img { aspect-ratio: auto; max-width: var(--measure); }
 .gallery figcaption, .diplomas figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 @media (min-width: 640px) { .gallery:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -643,9 +647,9 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
   .crumb a:hover .arr, .pager .prev:hover .arr { transform: scaleX(-1) translateX(5px); }
   .site-nav a { transition: color .2s, background-size .35s var(--ease); }
   .btn, .lang { transition: background-color .2s, color .2s, border-color .2s; }
-  .diplomas a { overflow: hidden; }
-  .diplomas img { transition: transform .6s var(--ease); }
-  .diplomas a:hover img { transform: scale(1.04); }
+  .diplomas a, .gallery a { overflow: hidden; }
+  .diplomas img, .gallery img { transition: transform .6s var(--ease); }
+  .diplomas a:hover img, .gallery a:hover img { transform: scale(1.04); }
 
   /* Barre de lecture liée au défilement de la page */
   @supports (animation-timeline: scroll()) {
@@ -671,4 +675,9 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
   .facts > *, .kpis > li { opacity: 1 !important; transform: none !important; }
   .facts { border-top-color: var(--line) !important; }
   .kpis { border-top-color: var(--rule) !important; }
+  /* graphiques imprimés avec leurs couleurs ; blocs non coupés entre deux pages ; diplômes et liens d'écran retirés */
+  .chart, .chart * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chart, .time > li, .kpis, .fact { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .cv-sec:has(.diplomas), .more, .gallery .sr { display: none !important; }
 }

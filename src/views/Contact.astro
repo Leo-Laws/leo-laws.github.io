@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ui, type Lang } from '../i18n/ui';
+import { ui, path, type Lang } from '../i18n/ui';
 import { PERSON, FORMSPREE_ID } from '../config';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -29,6 +29,7 @@ const endpoint = active ? `https://formspree.io/f/${FORMSPREE_ID.trim()}` : '';
         <label for="f-msg">{ui.contact.message[lang]}<textarea id="f-msg" name="message" required></textarea></label>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div><button class="btn solid" id="f-send" type="submit" disabled={!active}>{ui.contact.send[lang]}</button></div>
+        <p class="fine">{ui.contact.privacy[lang]} <a href={path(lang, 'legal/')}>{ui.contact.privacyLink[lang]}</a>.</p>
         <p class="status" id="f-status" role="status" aria-live="polite">{!active && <>{ui.contact.off[lang]} <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>.</>}</p>
       </form>
     </div>

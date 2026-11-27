@@ -264,7 +264,9 @@ export const pathRows: PathRow[] = [
   row('COGEP', t('Apprenticeship, COGEP', 'Alternance, COGEP')),
   row('SNCF', t('Apprenticeship, SNCF Voyageurs', 'Alternance, SNCF Voyageurs')),
   row('Columbia', t('Columbia+ certificate in AI', 'Certificat Columbia+ en IA')),
+  row('UCC Language Centre', t('English studies, UCC Language Centre', 'Anglais, UCC Language Centre')),
   row('British Council', t('IELTS Academic', 'IELTS Academic')),
+  row('Costa Coffee', t('Seasonal work in hospitality', 'Saisonnier en restauration')),
   row('University College Cork', t('LLM, University College Cork', 'LLM, University College Cork')),
   // « Available: From June 2027 » (profile.ts, facts)
   { label: t('Legal internship sought', 'Stage juridique recherché'), when: t('From June 2027', 'Dès juin 2027'), start: 2027, end: 2027, goal: true },
