@@ -21,6 +21,7 @@ const media = projectMedia[p.slug] ?? [];
 ---
 <Base lang={lang} title={p.title[lang]} description={p.teaser[lang]} p={`projects/${p.slug}/`} current="projects">
   <article>
+    <div class="progress" aria-hidden="true"></div>
     <header class="wrap art-head">
       <p class="crumb"><a href={path(lang, 'projects/')}><Arrow />{ui.projects.all[lang]}</a></p>
       <div class="grid">

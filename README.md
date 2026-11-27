@@ -1,7 +1,7 @@
 # Site portfolio de Leo Coutif
 
 Site personnel bilingue (anglais / français) qui présente mes travaux de LLM aux recruteurs :
-accueil, une page par essai et par projet, CV, veille juridique et formulaire de contact.
+accueil, une page par essai et par projet, CV et formulaire de contact.
 Style : cabinet d'avocats classique sur une grille suisse (ivoire, encre, vert sapin, Cormorant Garamond et Inter).
 
 Construit avec [Astro](https://astro.build) : un site statique, rapide, sans serveur, hébergé gratuitement sur GitHub Pages.
@@ -36,15 +36,13 @@ npm run build    # construit le site final dans le dossier dist/
 
 Chaque texte existe en deux versions, `en` et `fr` : pense à modifier les deux.
 
-## Ajouter un article de veille
+## Typographie française
 
-1. Copie `docs/modele-article.md` dans `src/content/notes/en/` ou `src/content/notes/fr/`.
-2. Renomme-le (ex. `omnibus-ai-act.md`), remplis le titre, la date et le résumé.
-3. Passe `draft: true` à `draft: false`, puis envoie la modification sur GitHub : le site se met à jour tout seul.
+Sur les pages françaises, les espaces insécables avant « : ; ! ? », après « et dans les nombres (« 7 000 € », « 25 % ») sont ajoutées automatiquement au build (`src/middleware.ts`).
 
-Si le titre ou le résumé contient un deux-points (fréquent en français), mets-le entre guillemets droits :
-`summary: "Ce que le report change pour les prêteurs : trois points"`. Sinon, la construction du site échoue.
-Sur les pages françaises, les espaces insécables avant « : ; ! ? » sont ajoutées automatiquement (`src/middleware.ts`).
+## Section « Veille » retirée
+
+L'onglet « Notes / Veille » a été retiré du site : il ne contenait encore aucun article. Pour le rétablir, il suffit de récupérer dans l'historique Git (avant le commit qui l'a retiré) les fichiers `src/pages/notes/`, `src/pages/fr/notes/`, `src/views/NotesIndex.astro`, `src/views/NotePage.astro`, `src/data/notes.ts` et `docs/modele-article.md`, puis de remettre le lien dans le menu (`src/layouts/Base.astro`).
 
 ## Activer le formulaire de contact
 

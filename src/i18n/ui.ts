@@ -19,6 +19,7 @@ export const other = (lang: Lang): Lang => (lang === 'en' ? 'fr' : 'en');
 
 export const ui = {
   nav: {
+    home: { en: 'Home', fr: 'Accueil' },
     essays: { en: 'Essays', fr: 'Essais' },
     projects: { en: 'Projects', fr: 'Projets' },
     cv: { en: 'CV', fr: 'CV' },

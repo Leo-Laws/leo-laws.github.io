@@ -5,20 +5,20 @@ import Facts from '../components/Facts.astro';
 import EssayList from '../components/EssayList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SkillsTable from '../components/SkillsTable.astro';
-import Timeline from '../components/Timeline.astro';
+import PathChart from '../components/PathChart.astro';
+import Chart from '../components/Chart.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Arrow from '../components/Arrow.astro';
 import { projects, featuredProjects } from '../data/projects';
 import { ui, path, asset, type Lang } from '../i18n/ui';
 import { enOn } from '../lib/lang';
 import { PERSON } from '../config';
-import { education, experience } from '../data/profile';
+import { homeFigures } from '../data/charts';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const recent = [education[0], experience[0], experience[1]];
 const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === slug)!);
 ---
-<Base lang={lang}>
+<Base lang={lang} current="home">
   <!-- 1. Nom, sous-titre, boutons, photo -->
   <section class="hero">
     <div class="wrap grid">
@@ -62,11 +62,12 @@ const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === 
         </div>
         <a class="more" href={path(lang, 'projects/')}>{ui.projects.all[lang]}<Arrow /></a>
       </div>
+      <Chart chart={homeFigures} lang={lang} />
       <ProjectList lang={lang} items={featured} compact />
     </div>
   </section>
 
-  <!-- 5. Compétences, parcours -->
+  <!-- 5. Compétences, parcours (graphique) -->
   <section class="sec" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="sec-head" data-reveal>
@@ -88,7 +89,7 @@ const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === 
         </div>
         <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}<Arrow /></a>
       </div>
-      <Timeline lang={lang} items={recent} axis />
+      <PathChart lang={lang} />
     </div>
   </section>
 

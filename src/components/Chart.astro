@@ -1,7 +1,8 @@
 ---
 // Graphique sobre et accessible : chaque valeur est écrite en toutes lettres à côté de
 // sa barre (les barres sont décoratives pour les lecteurs d'écran). Les barres se
-// déploient quand le graphique entre à l'écran (voir Base.astro et global.css).
+// déploient quand le graphique entre à l'écran, et les chiffres clés défilent jusqu'à
+// leur valeur (voir Base.astro et global.css).
 import type { Chart } from '../data/charts';
 import type { Lang } from '../i18n/ui';
 interface Props { chart: Chart; lang: Lang }
@@ -12,11 +13,25 @@ const maxOf = (rows: { value: number }[]) => Math.max(...rows.map((r) => Math.ab
 const total = c.kind === 'segments' ? c.parts.reduce((a, p) => a + p.value, 0) : 0;
 ---
 {c.kind === 'figures' ? (
-  <ul class="kpis" data-reveal>
-    {c.items.map((it) => (
-      <li><span class="kpi-v">{it.pre && <span class="kpi-pre">{it.pre[lang]} </span>}{it.shown[lang]}</span><span class="kpi-l">{it.label[lang]}</span></li>
-    ))}
-  </ul>
+  c.title ? (
+    <figure class="chart chart-figures" data-reveal>
+      <figcaption>
+        <span class="chart-title">{c.title[lang]}</span>
+        {c.note && <span class="chart-note">{c.note[lang]}</span>}
+      </figcaption>
+      <ul class="kpis" style={`--n:${Math.min(3, c.items.length)}`}>
+        {c.items.map((it) => (
+          <li><span class="kpi-v">{it.pre && <span class="kpi-pre">{it.pre[lang]} </span>}<span data-count>{it.shown[lang]}</span></span><span class="kpi-l">{it.label[lang]}</span></li>
+        ))}
+      </ul>
+    </figure>
+  ) : (
+    <ul class="kpis" style={`--n:${Math.min(3, c.items.length)}`} data-reveal>
+      {c.items.map((it) => (
+        <li><span class="kpi-v">{it.pre && <span class="kpi-pre">{it.pre[lang]} </span>}<span data-count>{it.shown[lang]}</span></span><span class="kpi-l">{it.label[lang]}</span></li>
+      ))}
+    </ul>
+  )
 ) : (
   <figure class={`chart chart-${c.kind}`} data-reveal>
     <figcaption>

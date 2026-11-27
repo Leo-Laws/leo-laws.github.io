@@ -17,6 +17,7 @@ const en = enOn(lang);
 ---
 <Base lang={lang} title={lang === 'fr' ? e.titleFr : e.title} description={desc} p={`essays/${e.slug}/`} current="essays">
   <article>
+    <div class="progress" aria-hidden="true"></div>
     <header class="wrap art-head">
       <p class="crumb"><a href={path(lang, 'essays/')}><Arrow />{ui.essays.all[lang]}</a></p>
       <div class="grid">

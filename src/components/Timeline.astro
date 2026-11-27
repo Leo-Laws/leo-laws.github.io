@@ -1,34 +1,19 @@
 ---
-// Parcours. axis = dates sur l'axe de la grille (accueil) ; sinon dates en colonne étroite (CV).
+// Parcours, dates en colonne étroite (CV).
 import type { Lang } from '../i18n/ui';
 import type { TimelineItem } from '../data/profile';
-interface Props { lang: Lang; items: TimelineItem[]; axis?: boolean }
-const { lang, items, axis = false } = Astro.props;
+interface Props { lang: Lang; items: TimelineItem[] }
+const { lang, items } = Astro.props;
 ---
-{axis ? (
-  <ol class="rows">
-    {items.map((t) => (
-      <li class="row grid" data-reveal>
-        <p class="when l">{t.when}</p>
-        <div class="r">
-          <h3>{t.what[lang]}</h3>
-          <p class="where">{t.where[lang]}</p>
-          <p class="detail">{t.detail[lang]}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
-) : (
-  <ol class="time">
-    {items.map((t) => (
-      <li>
-        <p class="when">{t.when}</p>
-        <div>
-          <h3>{t.what[lang]}</h3>
-          <p class="where">{t.where[lang]}</p>
-          <p class="detail">{t.detail[lang]}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
-)}
+<ol class="time">
+  {items.map((t) => (
+    <li>
+      <p class="when">{t.when}</p>
+      <div>
+        <h3>{t.what[lang]}</h3>
+        <p class="where">{t.where[lang]}</p>
+        <p class="detail">{t.detail[lang]}</p>
+      </div>
+    </li>
+  ))}
+</ol>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Facts from '../components/Facts.astro';
 import Timeline from '../components/Timeline.astro';
+import PathChart from '../components/PathChart.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Arrow from '../components/Arrow.astro';
 import Chart from '../components/Chart.astro';
@@ -36,7 +37,7 @@ const fulls = await Promise.all(diplomas.map((d) => getImage({ src: d.src, width
 
     <section class="cv-sec grid" aria-labelledby="cv-path" data-reveal>
       <h2 class="l" id="cv-path">{ui.cv.path[lang]}</h2>
-      <div class="r"><p>{pathText[lang]}</p></div>
+      <div class="r"><p>{pathText[lang]}</p><PathChart lang={lang} /></div>
     </section>
 
     <section class="cv-sec grid" aria-labelledby="cv-education">
