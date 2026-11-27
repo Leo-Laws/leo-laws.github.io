@@ -21,6 +21,7 @@ npm run build    # construit le site final dans le dossier dist/
 | --- | --- |
 | E-mail, LinkedIn, PDF du CV, identifiant Formspree | `src/config.ts` |
 | Les essais (résumé, plan, propositions, sources, citation) | `src/data/essays.ts` |
+| Les projets d'avant le droit (SNCF, COGEP, BUT GEA) | `src/data/projects.ts` (source : `docs/contenu-but-gea.md`) |
 | Le plan des lignes de l'accueil | `src/data/profile.ts` (`mapLines`) |
 | Faits clés, compétences, formation, expérience | `src/data/profile.ts` |
 | Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |

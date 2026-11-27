@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { projects } from '../data/projects';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const work = projects.filter((p) => p.group === 'work');
+const uni = projects.filter((p) => p.group === 'university');
+---
+<Base lang={lang} title={ui.projects.title[lang]} description={ui.projects.intro[lang]} p="projects/" current="projects">
+  <section class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <h1 class="page">{ui.projects.title[lang]}</h1>
+        <p>{ui.projects.intro[lang]}</p>
+      </div>
+      <h2 style="margin:8px 0 14px">{ui.projects.work[lang]}</h2>
+      <ProjectList lang={lang} items={work} />
+      <h2 style="margin:48px 0 14px">{ui.projects.university[lang]}</h2>
+      <ProjectList lang={lang} items={uni} />
+    </div>
+  </section>
+  <ContactBand lang={lang} />
+</Base>

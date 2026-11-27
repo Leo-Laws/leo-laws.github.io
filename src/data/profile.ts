@@ -95,6 +95,7 @@ export const modules: string[] = [
 export const competencies: { k: T; v: T }[] = [
   { k: { en: 'Legal and regulatory', fr: 'Juridique et réglementaire' }, v: { en: 'GDPR (procedure drafting in practice); EU digital regulation and IP; legal research with Westlaw, vLex and Légifrance', fr: 'RGPD (rédaction de procédures en entreprise) ; régulation numérique européenne et propriété intellectuelle ; recherche sur Westlaw, vLex et Légifrance' } },
   { k: { en: 'Compliance and finance', fr: 'Conformité et finance' }, v: { en: 'Internal equipment and process checks, CSR and ESG standards, accounting and VAT fundamentals', fr: 'Contrôles internes du matériel et des processus, normes RSE et ESG, bases de comptabilité et de TVA' } },
+  { k: { en: 'Software', fr: 'Logiciels' }, v: { en: 'Excel (pivot tables, lookups, steering files), Sage, ERP, GLPI, Microsoft 365, Notion, Shopify, Adobe Premiere Pro and Photoshop', fr: 'Excel (tableaux croisés, recherches, fichiers de pilotage), Sage, ERP, GLPI, Microsoft 365, Notion, Shopify, Adobe Premiere Pro et Photoshop' } },
   { k: { en: 'AI tools', fr: 'Outils d’IA' }, v: { en: 'Generative AI tools such as Claude and ChatGPT; building automated agents with Zapier and n8n', fr: 'Outils d’IA générative comme Claude et ChatGPT ; création d’agents automatisés avec Zapier et n8n' } },
   { k: { en: 'Languages', fr: 'Langues' }, v: { en: 'French (native); English (fluent: IELTS Academic 6.5, CEFR B2, with 7.0 in reading, March 2026; LLM taught in English; based in Ireland since September 2025)', fr: 'Français (langue maternelle) ; anglais (courant : IELTS Academic 6.5, niveau B2 du CECRL, dont 7.0 en compréhension écrite, mars 2026 ; LLM enseigné en anglais ; installé en Irlande depuis septembre 2025)' } },
 ];
@@ -105,6 +106,18 @@ export const activities: T[] = [
     fr: 'Membre de la UCC Law Society depuis 2026 : séminaires et ateliers sur le droit des affaires (gouvernance, fusions-acquisitions, opérations transfrontalières), et conférences sur la régulation de l’IA, la protection des données et les technologies émergentes.',
   },
 ];
+
+export const interests: T[] = [
+  { en: 'Competitive cycling for more than ten years, with the club PAC 95', fr: 'Cyclisme en compétition depuis plus de dix ans, au club PAC 95' },
+  { en: 'Mixed martial arts for more than three years', fr: 'Arts martiaux mixtes depuis plus de trois ans' },
+  { en: 'Video and photo editing, and content creation', fr: 'Montage vidéo et photo, création de contenu' },
+  { en: 'Japanese culture and reading', fr: 'Culture japonaise et lecture' },
+];
+
+export const pathText: T = {
+  en: 'After a scientific track at secondary school, I chose business over engineering and joined a work-study bachelor’s degree in business administration in 2022. Accounting at COGEP, then budgets and internal control at SNCF, showed me that rules only matter once someone turns them into decisions. I took English from a weak subject to a working language, moved to Ireland in 2025, and started an LLM in International Business Law in 2026 to work on the rules themselves.',
+  fr: 'Après un parcours scientifique au lycée, j’ai choisi la gestion plutôt que l’ingénierie et intégré en 2022 un BUT Gestion des entreprises et des administrations en alternance. La comptabilité chez COGEP, puis les budgets et le contrôle interne à la SNCF, m’ont montré que les règles ne comptent que lorsque quelqu’un les traduit en décisions. J’ai fait de l’anglais, matière où je peinais, une langue de travail, je me suis installé en Irlande en 2025 et j’ai commencé en 2026 un LLM en droit international des affaires pour travailler sur les règles elles-mêmes.',
+};
 
 export const profileText: T = {
   en: 'LLM student in International Business Law at University College Cork, with coursework in EU digital market regulation, tech and AI regulation, intellectual property and digital finance. Before law, a two-year apprenticeship at SNCF Voyageurs writing GDPR and compliance procedures, preceded by an apprenticeship in accounting. Seeking a legal or compliance internship in data protection and tech regulation from June 2027.',

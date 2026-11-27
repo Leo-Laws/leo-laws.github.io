@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import ContactBand from '../components/ContactBand.astro';
-import { ui, asset, type Lang } from '../i18n/ui';
+import { ui, asset, path, type Lang } from '../i18n/ui';
 import { PERSON } from '../config';
-import { education, experience, modules, competencies, activities, profileText, facts } from '../data/profile';
+import { education, experience, modules, competencies, activities, profileText, facts, pathText, interests } from '../data/profile';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
@@ -27,12 +27,17 @@ const { lang } = Astro.props;
             <p>{profileText[lang]}</p>
           </section>
           <section>
+            <h2>{ui.cv.path[lang]}</h2>
+            <p>{pathText[lang]}</p>
+          </section>
+          <section>
             <h2>{ui.cv.education[lang]}</h2>
             <Timeline lang={lang} items={education} />
           </section>
           <section>
             <h2>{ui.cv.experience[lang]}</h2>
             <Timeline lang={lang} items={experience} />
+            <p style="margin-top:14px"><a class="more" href={path(lang, 'projects/')}>{ui.cv.seeProjects[lang]}</a></p>
           </section>
         </div>
         <div>
@@ -54,6 +59,10 @@ const { lang } = Astro.props;
           <section>
             <h2>{ui.cv.activities[lang]}</h2>
             {activities.map((a) => <p>{a[lang]}</p>)}
+          </section>
+          <section>
+            <h2>{ui.cv.interests[lang]}</h2>
+            <ul class="plain">{interests.map((x) => <li>{x[lang]}</li>)}</ul>
           </section>
         </div>
       </div>

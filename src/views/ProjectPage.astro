@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { ui, path, type Lang } from '../i18n/ui';
+import { projects, type Project } from '../data/projects';
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const i = projects.findIndex((x) => x.slug === p.slug);
+const prev = projects[i - 1];
+const next = projects[i + 1];
+const color = p.group === 'work' ? 'blue' : 'green';
+---
+<Base lang={lang} title={p.title[lang]} description={p.teaser[lang]} p={`projects/${p.slug}/`} current="projects">
+  <article>
+    <section class="band" style={`--c:var(--${color});padding-bottom:12px`}>
+      <div class="wrap">
+        <p class="crumb"><a href={path(lang, 'projects/')}>{ui.projects.all[lang]}</a></p>
+        <div class="essayhead">
+          <div class="meta">
+            <span class={`badge ${color}`} style={`--c:var(--${color})`}>{p.group === 'work' ? ui.projects.work[lang] : ui.projects.university[lang]}</span>
+            <span>{p.org}</span>
+          </div>
+          <h1 class="page">{p.title[lang]}</h1>
+          <p class="subtitle">{p.teaser[lang]}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:40px">
+      <div class="wrap essay">
+        <div class="main">
+          <h2 class="h4">{ui.projects.context[lang]}</h2>
+          <p>{p.context[lang]}</p>
+          <h2 class="h4">{ui.projects.did[lang]}</h2>
+          <ul class="plain">{p.actions[lang].map((a) => <li>{a}</li>)}</ul>
+          <h2 class="h4">{ui.projects.results[lang]}</h2>
+          <ul class="plain">{p.results[lang].map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <aside class="side">
+          {p.quote && (
+            <blockquote lang="fr">“{p.quote.fr}”
+              {lang === 'en' && <cite lang="en">{p.quote.en} · {ui.projects.quoteNote.en}</cite>}
+              {lang === 'fr' && <cite>{ui.projects.quoteNote.fr}</cite>}
+            </blockquote>
+          )}
+          <dl>
+            <dt>{ui.projects.org[lang]}</dt><dd>{p.org}</dd>
+            <dt>{ui.projects.when[lang]}</dt><dd>{p.when[lang]}</dd>
+            <dt>{ui.projects.skill[lang]}</dt><dd>{p.skill[lang]}</dd>
+            {p.tools.length > 0 && <><dt>{ui.projects.tools[lang]}</dt><dd>{p.tools.map((t) => (typeof t === 'string' ? t : t[lang])).join(', ')}</dd></>}
+          </dl>
+          <h2 class="h4">{ui.projects.why[lang]}</h2>
+          <p>{p.why[lang]}</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <nav class="wrap pager" aria-label={ui.projects.all[lang]}>
+        <div>{prev && <a href={path(lang, `projects/${prev.slug}/`)}><span>{ui.projects.prev[lang]}</span><strong>{prev.title[lang]}</strong></a>}</div>
+        <div class="next">{next && <a href={path(lang, `projects/${next.slug}/`)}><span>{ui.projects.next[lang]}</span><strong>{next.title[lang]}</strong></a>}</div>
+      </nav>
+    </section>
+  </article>
+  <ContactBand lang={lang} />
+</Base>

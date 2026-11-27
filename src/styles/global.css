@@ -191,3 +191,4 @@ footer.foot a{color:#eef1f5}
 @media(max-width:700px){.time li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stop{padding-left:48px}.stop::before{left:14px;width:8px}.stop::after{left:4px;width:28px;height:28px;border-width:5px}.essayhead{padding-left:48px}.essayhead::before{left:14px;width:8px}.essayhead::after{left:4px;width:28px;height:28px;border-width:5px}.pager{grid-template-columns:minmax(0,1fr)}.pager .next{text-align:left}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0;width:auto}}
 @media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+.stop .meta .badge,.essayhead .meta .badge{white-space:normal;line-height:1.25;padding-block:5px;max-width:100%}

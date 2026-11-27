@@ -12,7 +12,7 @@ interface Props {
   description?: string;
   p?: string;              // chemin de la page sans préfixe de langue, ex. 'essays/'
   altP?: string;           // chemin équivalent dans l'autre langue, si différent
-  current?: 'essays' | 'cv' | 'notes' | 'contact' | '';
+  current?: 'essays' | 'projects' | 'cv' | 'notes' | 'contact' | '';
 }
 const { lang, title, description, p = '', altP, current = '' } = Astro.props;
 const o = other(lang);
@@ -25,6 +25,7 @@ const enUrl = site + path('en', lang === 'en' ? p : (altP ?? p));
 const frUrl = site + path('fr', lang === 'fr' ? p : (altP ?? p));
 const links = [
   { key: 'essays', href: path(lang, 'essays/'), label: ui.nav.essays[lang] },
+  { key: 'projects', href: path(lang, 'projects/'), label: ui.nav.projects[lang] },
   { key: 'cv', href: path(lang, 'cv/'), label: ui.nav.cv[lang] },
   { key: 'notes', href: path(lang, 'notes/'), label: ui.nav.notes[lang] },
   { key: 'contact', href: path(lang, 'contact/'), label: ui.nav.contact[lang] },
