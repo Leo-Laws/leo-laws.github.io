@@ -22,7 +22,8 @@ export function getNotes(lang: Lang): Note[] {
       slug: file.split('/').pop()!.replace(/\.md$/, ''),
       lang,
       title: mod.frontmatter.title,
-      date: String(mod.frontmatter.date),
+      // Le YAML lit « 2027-01-15 » comme une date complète : on la ramène au format AAAA-MM-JJ.
+      date: new Date(mod.frontmatter.date).toISOString().slice(0, 10),
       summary: mod.frontmatter.summary ?? '',
       draft: mod.frontmatter.draft === true,
       Content: mod.Content,
