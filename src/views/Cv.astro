@@ -14,7 +14,7 @@ import { education, experience, modules, competencies, activities, profileText, 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 // Version en grand de chaque diplôme, pour le lien de la vignette
-const fulls = await Promise.all(diplomas.map((d) => getImage({ src: d.src, width: 1600, format: 'webp' })));
+const fulls = await Promise.all(diplomas.map((d) => getImage({ src: d.src, width: Math.min(1600, d.src.width), format: 'webp' })));
 ---
 <Base lang={lang} title={ui.cv.title[lang]} p="cv/" current="cv">
   <header class="wrap grid page-head">

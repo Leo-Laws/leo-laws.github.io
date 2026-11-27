@@ -522,7 +522,7 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
 .diplomas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px var(--gap); margin-top: 16px; }
 .diplomas a { display: block; border: 1px solid var(--rule); }
 .diplomas a:hover { border-color: var(--accent); }
-.diplomas img { width: 100%; height: auto; }
+.diplomas img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: var(--surface); }
 @media (min-width: 640px) { .diplomas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- 14. Animations (désactivées si l'on réduit les animations) ---------- */

@@ -149,8 +149,8 @@ export const ui = {
     teaser: { en: 'Education and experience', fr: 'Formation et expérience' },
     teaserLink: { en: 'Full CV', fr: 'CV complet' },
     ielts: { en: 'English level', fr: 'Niveau d’anglais' },
-    diplomas: { en: 'Diplomas', fr: 'Diplômes' },
-    masked: { en: 'Personal details and signatures are masked. Select a diploma to see it in full size.', fr: 'Données personnelles et signatures masquées. Choisissez un diplôme pour l’afficher en grand.' },
+    diplomas: { en: 'Diplomas and certificates', fr: 'Diplômes et certificats' },
+    masked: { en: 'Personal details, identification numbers and signatures are masked. Select a document to see it in full size.', fr: 'Données personnelles, numéros d’identification et signatures masqués. Choisissez un document pour l’afficher en grand.' },
     fullSize: { en: 'full size', fr: 'en grand' },
   },
   notes: {
