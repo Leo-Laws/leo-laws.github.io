@@ -1,24 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import MetroMap from '../components/MetroMap.astro';
-import EssayRoute from '../components/EssayRoute.astro';
+import EssayList from '../components/EssayList.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { ui, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <Base lang={lang} title={ui.essays.title[lang]} p="essays/" current="essays">
-  <section class="band">
-    <div class="wrap">
-      <div class="sechead">
-        <h1 class="page">{ui.essays.title[lang]}</h1>
-        <p>{ui.essays.intro[lang]}</p>
-      </div>
-      <EssayRoute lang={lang} />
-    </div>
-  </section>
-  <section class="band" style="padding-top:0">
-    <div class="wrap"><MetroMap lang={lang} /></div>
-  </section>
+  <header class="wrap grid page-head">
+    <h1>{ui.essays.title[lang]}</h1>
+    <div class="intro"><p>{ui.essays.intro[lang]}</p></div>
+  </header>
+  <div class="wrap list-sec">
+    <EssayList lang={lang} level={2} withKind />
+  </div>
   <ContactBand lang={lang} />
 </Base>

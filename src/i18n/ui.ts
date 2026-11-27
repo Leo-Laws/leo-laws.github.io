@@ -27,6 +27,7 @@ export const ui = {
     switchTo: { en: 'Français', fr: 'English' },
     switchShort: { en: 'FR', fr: 'EN' },
     menu: { en: 'Main menu', fr: 'Menu principal' },
+    skip: { en: 'Skip to content', fr: 'Aller au contenu' },
   },
   meta: {
     description: {
@@ -41,6 +42,13 @@ export const ui = {
     },
     email: { en: 'Email me', fr: 'M’écrire' },
     cv: { en: 'View my CV', fr: 'Voir mon CV' },
+    contact: { en: 'Get in touch', fr: 'Me contacter' },
+    photoAlt: { en: 'Portrait of', fr: 'Portrait de' },
+  },
+  home: {
+    facts: { en: 'Key facts', fr: 'En bref' },
+    writing: { en: 'Selected writing', fr: 'Sélection de travaux' },
+    before: { en: 'Before law', fr: 'Avant le droit' },
   },
   map: {
     title: { en: 'Four essays, one connected rulebook', fr: 'Quatre essais, un même corpus de règles' },
@@ -77,6 +85,7 @@ export const ui = {
     next: { en: 'Next essay', fr: 'Essai suivant' },
     originalTitle: { en: '', fr: 'Titre original' },
     mailSubject: { en: 'Full text request', fr: 'Demande de texte complet' },
+    details: { en: 'About this essay', fr: 'À propos de cet essai' },
   },
   projects: {
     title: { en: 'Projects before law', fr: 'Projets avant le droit' },
@@ -104,6 +113,7 @@ export const ui = {
     quoteNote: { en: 'My words, translated from French', fr: 'Extrait de mon retour d’expérience' },
     prev: { en: 'Previous project', fr: 'Projet précédent' },
     next: { en: 'Next project', fr: 'Projet suivant' },
+    details: { en: 'About this project', fr: 'À propos de ce projet' },
   },
   skills: {
     title: { en: 'What I bring to a tech law team', fr: 'Ce que j’apporte à une équipe de droit du numérique' },

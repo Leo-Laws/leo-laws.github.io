@@ -1,35 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { ui, path, type Lang } from '../i18n/ui';
 import { getNotes, formatDate } from '../data/notes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const notes = getNotes(lang);
+const items = notes.map((n) => ({
+  href: path(lang, `notes/${n.slug}/`),
+  meta: [{ text: formatDate(n.date, lang) }],
+  title: n.title,
+  text: n.summary || undefined,
+}));
 ---
 <Base lang={lang} title={ui.notes.title[lang]} p="notes/" current="notes">
-  <section class="band">
-    <div class="wrap">
-      <div class="sechead">
-        <h1 class="page">{ui.notes.title[lang]}</h1>
-        <p>{ui.notes.intro[lang]}</p>
-      </div>
-      {notes.length === 0 ? (
-        <p class="empty">{ui.notes.empty[lang]}</p>
-      ) : (
-        <ul class="notes">
-          {notes.map((n) => (
-            <li>
-              <a href={path(lang, `notes/${n.slug}/`)}>
-                <time datetime={n.date}>{formatDate(n.date, lang)}</time>
-                <h3>{n.title}</h3>
-                {n.summary && <p style="margin:6px 0 0;color:var(--muted)">{n.summary}</p>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  </section>
+  <header class="wrap grid page-head">
+    <h1>{ui.notes.title[lang]}</h1>
+    <div class="intro"><p>{ui.notes.intro[lang]}</p></div>
+  </header>
+  <div class="wrap list-sec">
+    {notes.length === 0 ? (
+      <div class="grid"><p class="empty">{ui.notes.empty[lang]}</p></div>
+    ) : (
+      <EntryList items={items} level={2} />
+    )}
+  </div>
   <ContactBand lang={lang} />
 </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactBand from '../components/ContactBand.astro';
+import Arrow from '../components/Arrow.astro';
 import { ui, path, type Lang } from '../i18n/ui';
 import { formatDate, type Note } from '../data/notes';
 interface Props { lang: Lang; note: Note }
@@ -8,12 +9,21 @@ const { lang, note } = Astro.props;
 const { Content } = note;
 ---
 <Base lang={lang} title={note.title} description={note.summary || undefined} p={`notes/${note.slug}/`} altP="notes/" current="notes">
-  <article class="band">
+  <article>
+    <header class="wrap art-head">
+      <p class="crumb"><a href={path(lang, 'notes/')}><Arrow />{ui.notes.back[lang]}</a></p>
+      <div class="grid">
+        <p class="kicker"><time datetime={note.date}>{formatDate(note.date, lang)}</time></p>
+        <div class="titles">
+          <h1>{note.title}</h1>
+          {note.summary && <p class="standfirst">{note.summary}</p>}
+        </div>
+      </div>
+    </header>
     <div class="wrap">
-      <p class="crumb"><a href={path(lang, 'notes/')}>{ui.notes.back[lang]}</a></p>
-      <time datetime={note.date} style="color:var(--muted)">{formatDate(note.date, lang)}</time>
-      <h1 class="page" style="margin:6px 0 24px">{note.title}</h1>
-      <div class="prose"><Content /></div>
+      <div class="grid art-body note-body">
+        <div class="text prose"><Content /></div>
+      </div>
     </div>
   </article>
   <ContactBand lang={lang} />

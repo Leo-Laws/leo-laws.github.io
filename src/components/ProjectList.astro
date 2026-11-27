@@ -1,20 +1,18 @@
 ---
-import { ui, path, type Lang } from '../i18n/ui';
+import EntryList from './EntryList.astro';
+import { path, type Lang } from '../i18n/ui';
+import { orgLang } from '../lib/lang';
 import type { Project } from '../data/projects';
-interface Props { lang: Lang; items: Project[] }
-const { lang, items } = Astro.props;
-const color = (p: Project) => (p.group === 'work' ? 'blue' : 'green');
+interface Props { lang: Lang; items: Project[]; level?: 2 | 3 }
+const { lang, items, level = 3 } = Astro.props;
+const entries = items.map((p) => ({
+  id: p.slug,
+  href: path(lang, `projects/${p.slug}/`),
+  label: p.org,
+  labelLang: orgLang(p.org, lang),
+  meta: [{ text: p.when[lang] }],
+  title: p.title[lang],
+  text: p.teaser[lang],
+}));
 ---
-<ol class="route">
-  {items.map((p) => (
-    <li class="stop" id={p.slug} style={`--c:var(--${color(p)})`}>
-      <div class="meta">
-        <span class={`badge ${color(p)}`} style={`--c:var(--${color(p)})`}>{p.org}</span>
-        <span>{p.when[lang]}</span>
-      </div>
-      <h3><a href={path(lang, `projects/${p.slug}/`)}>{p.title[lang]}</a></h3>
-      <p class="teaser">{p.teaser[lang]}</p>
-      <a class="more" href={path(lang, `projects/${p.slug}/`)}>{ui.projects.read[lang]}<span class="sr">: {p.title[lang]}</span></a>
-    </li>
-  ))}
-</ol>
+<EntryList items={entries} level={level} />

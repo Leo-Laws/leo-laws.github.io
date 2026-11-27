@@ -1,0 +1,22 @@
+---
+import EntryList from './EntryList.astro';
+import { path, type Lang } from '../i18n/ui';
+import { enOn } from '../lib/lang';
+import { essays } from '../data/essays';
+interface Props { lang: Lang; level?: 2 | 3; withKind?: boolean }
+const { lang, level = 3, withKind = false } = Astro.props;
+const items = essays.map((e) => ({
+  id: e.slug,
+  href: path(lang, `essays/${e.slug}/`),
+  label: e.badge[lang],
+  meta: [
+    { text: e.module, lang: enOn(lang) },
+    { text: withKind ? `${e.code} · ${e.kind[lang]}` : e.code },
+  ],
+  title: e.title,
+  titleLang: enOn(lang),
+  sub: lang === 'fr' ? e.titleFr : undefined,
+  text: e.teaser[lang],
+}));
+---
+<EntryList items={items} level={level} />

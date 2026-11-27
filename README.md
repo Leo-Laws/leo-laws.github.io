@@ -1,7 +1,8 @@
 # Site portfolio de Leo Coutif
 
 Site personnel bilingue (anglais / français) qui présente mes travaux de LLM aux recruteurs :
-accueil avec le plan des lignes, une page par essai, CV, veille juridique et formulaire de contact.
+accueil, une page par essai et par projet, CV, veille juridique et formulaire de contact.
+Style : cabinet d'avocats classique sur une grille suisse (ivoire, encre, vert sapin, Cormorant Garamond et Inter).
 
 Construit avec [Astro](https://astro.build) : un site statique, rapide, sans serveur, hébergé gratuitement sur GitHub Pages.
 
@@ -22,10 +23,11 @@ npm run build    # construit le site final dans le dossier dist/
 | E-mail, LinkedIn, PDF du CV, identifiant Formspree | `src/config.ts` |
 | Les essais (résumé, plan, propositions, sources, citation) | `src/data/essays.ts` |
 | Les projets d'avant le droit (SNCF, COGEP, BUT GEA) | `src/data/projects.ts` (source : `docs/contenu-but-gea.md`) |
-| Le plan des lignes de l'accueil | `src/data/profile.ts` (`mapLines`) |
 | Faits clés, compétences, formation, expérience | `src/data/profile.ts` |
 | Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |
-| Les couleurs et la mise en page | `src/styles/global.css` |
+| Les couleurs et la mise en page | `src/styles/global.css` (les couleurs sont en tête de fichier) |
+| Les polices | `src/layouts/Base.astro` (auto-hébergées avec `@fontsource`) |
+| La photo de l'accueil | ajoute `public/photo.jpg` (format portrait, 4:5) ; sans photo, un monogramme « LC » s'affiche |
 | Le PDF du CV | remplace `public/cv/Leo_Coutif_CV.pdf` |
 | L'adresse du site | `site.config.mjs` |
 
@@ -36,6 +38,10 @@ Chaque texte existe en deux versions, `en` et `fr` : pense à modifier les deux.
 1. Copie `docs/modele-article.md` dans `src/content/notes/en/` ou `src/content/notes/fr/`.
 2. Renomme-le (ex. `omnibus-ai-act.md`), remplis le titre, la date et le résumé.
 3. Passe `draft: true` à `draft: false`, puis envoie la modification sur GitHub : le site se met à jour tout seul.
+
+Si le titre ou le résumé contient un deux-points (fréquent en français), mets-le entre guillemets droits :
+`summary: "Ce que le report change pour les prêteurs : trois points"`. Sinon, la construction du site échoue.
+Sur les pages françaises, les espaces insécables avant « : ; ! ? » sont ajoutées automatiquement (`src/middleware.ts`).
 
 ## Activer le formulaire de contact
 

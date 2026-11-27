@@ -1,18 +1,15 @@
 ---
-import { ui, type Lang } from '../i18n/ui';
+// Compétences : chaque ligne relie une compétence au travail qui la démontre.
+import { type Lang } from '../i18n/ui';
 import { skills } from '../data/profile';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<div class="sechead">
-  <h2>{ui.skills.title[lang]}</h2>
-  <p>{ui.skills.intro[lang]}</p>
-</div>
-<div class="scroll">
-  <table class="stack">
-    <thead><tr><th>{ui.skills.skill[lang]}</th><th>{ui.skills.where[lang]}</th></tr></thead>
-    <tbody>
-      {skills.map((r) => <tr><td>{r.s[lang]}</td><td>{r.w[lang]}</td></tr>)}
-    </tbody>
-  </table>
-</div>
+<dl class="rows">
+  {skills.map((r) => (
+    <div class="row grid">
+      <dt class="term l">{r.s[lang]}</dt>
+      <dd class="r">{r.w[lang]}</dd>
+    </div>
+  ))}
+</dl>

@@ -1,7 +1,17 @@
 ---
-import '@fontsource/figtree/400.css';
-import '@fontsource/figtree/600.css';
-import '@fontsource/figtree/800.css';
+// Polices auto-hébergées (aucun appel à Google Fonts).
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-ext-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-ext-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-ext-500-italic.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-ext-500.css';
+import serif500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import sans400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import { ui, path, asset, other, type Lang } from '../i18n/ui';
 import { PERSON } from '../config';
@@ -45,39 +55,38 @@ const year = new Date().getFullYear();
   <link rel="alternate" hreflang="x-default" href={enUrl}>
   <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')}>
   <link rel="sitemap" href={asset('sitemap-index.xml')}>
+  <link rel="preload" href={serif500} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={desc}>
   <meta property="og:url" content={site + here}>
   <meta property="og:locale" content={lang === 'en' ? 'en_IE' : 'fr_FR'}>
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
 </head>
 <body>
-  <div class="lines" aria-hidden="true"></div>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href={path(lang)}>
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9.5" fill="none" stroke="currentColor" stroke-width="5"/></svg>
-        {PERSON.name}
-      </a>
-      <nav aria-label={ui.nav.menu[lang]}>
+  <a class="skip" href="#main">{ui.nav.skip[lang]}</a>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href={path(lang)}>{PERSON.name}</a>
+      <nav class="site-nav" aria-label={ui.nav.menu[lang]}>
         <ul>
           {links.map((l) => (
-            <li><a class="l" href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
+            <li><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
           ))}
         </ul>
       </nav>
       <a class="lang" href={there} hreflang={o} lang={o} title={ui.nav.switchTo[lang]}>{ui.nav.switchShort[lang]}<span class="sr"> – {ui.nav.switchTo[lang]}</span></a>
     </div>
   </header>
-  <main>
+  <main id="main" tabindex="-1">
     <slot />
   </main>
-  <footer class="foot">
-    <div class="wrap">
-      <span>© {year} {PERSON.name}. {ui.footer.rights[lang]}</span>
-      <span><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a> · <a href={PERSON.linkedin}>LinkedIn</a></span>
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <p>© {year} {PERSON.name}. {ui.footer.rights[lang]}</p>
+      <p class="foot-links"><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a><a href={PERSON.linkedin}>LinkedIn</a></p>
     </div>
   </footer>
 </body>

@@ -1,74 +1,90 @@
 ---
 import Base from '../layouts/Base.astro';
-import MetroMap from '../components/MetroMap.astro';
-import EssayRoute from '../components/EssayRoute.astro';
-import SkillsTable from '../components/SkillsTable.astro';
-import ContactBand from '../components/ContactBand.astro';
-import Timeline from '../components/Timeline.astro';
+import Portrait from '../components/Portrait.astro';
+import Facts from '../components/Facts.astro';
+import EssayList from '../components/EssayList.astro';
 import ProjectList from '../components/ProjectList.astro';
+import SkillsTable from '../components/SkillsTable.astro';
+import Timeline from '../components/Timeline.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Arrow from '../components/Arrow.astro';
 import { projects, featuredProjects } from '../data/projects';
 import { ui, path, type Lang } from '../i18n/ui';
 import { PERSON } from '../config';
-import { facts, education, experience } from '../data/profile';
+import { education, experience } from '../data/profile';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const recent = [education[0], experience[0], experience[1]];
 const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === slug)!);
 ---
 <Base lang={lang}>
-  <section class="band">
-    <div class="wrap hero">
-      <div>
-        <h1>{PERSON.name}</h1>
+  <!-- 1. Nom, sous-titre, boutons, photo -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <h1 class="display">{PERSON.name}</h1>
         <p class="lead">{ui.hero.lead[lang]}</p>
         <div class="cta">
-          <a class="btn solid" href={path(lang, 'contact/')}>{ui.hero.email[lang]}</a>
+          <a class="btn solid" href={path(lang, 'contact/')}>{ui.hero.contact[lang]}</a>
           <a class="btn" href={path(lang, 'cv/')}>{ui.hero.cv[lang]}</a>
-          <a class="btn" href={PERSON.linkedin}>LinkedIn</a>
         </div>
-        <p class="mail">{PERSON.email}</p>
       </div>
-      <dl class="facts">
-        {facts.map((f) => <><dt>{f.k[lang]}</dt><dd>{f.v[lang]}</dd></>)}
-      </dl>
+      <Portrait lang={lang} />
     </div>
   </section>
 
-  <section class="band" id="map" style="padding-top:8px">
-    <div class="wrap"><MetroMap lang={lang} /></div>
-  </section>
+  <!-- 2. Faits clés -->
+  <Facts lang={lang} />
 
-  <section class="band" id="writing">
+  <!-- 3. Sélection de travaux -->
+  <section class="sec" aria-labelledby="writing-title">
     <div class="wrap">
-      <div class="sechead">
-        <h2>{ui.essays.title[lang]}</h2>
-        <p>{ui.essays.intro[lang]}</p>
+      <div class="sec-head grid">
+        <h2 class="l" id="writing-title">{ui.home.writing[lang]}</h2>
+        <div class="intro r">
+          <p>{ui.essays.intro[lang]}</p>
+          <a class="more" href={path(lang, 'essays/')}>{ui.essays.all[lang]}<Arrow /></a>
+        </div>
       </div>
-      <EssayRoute lang={lang} />
+      <EssayList lang={lang} />
     </div>
   </section>
 
-  <section class="band" id="projects">
+  <!-- 4. Avant le droit -->
+  <section class="sec" aria-labelledby="before-title">
     <div class="wrap">
-      <div class="sechead">
-        <h2>{ui.projects.homeTitle[lang]}</h2>
-        <p>{ui.projects.homeIntro[lang]} <a class="more" href={path(lang, 'projects/')}>{ui.projects.all[lang]}</a></p>
+      <div class="sec-head grid">
+        <h2 class="l" id="before-title">{ui.home.before[lang]}</h2>
+        <div class="intro r">
+          <p>{ui.projects.homeIntro[lang]}</p>
+          <a class="more" href={path(lang, 'projects/')}>{ui.projects.all[lang]}<Arrow /></a>
+        </div>
       </div>
       <ProjectList lang={lang} items={featured} />
     </div>
   </section>
 
-  <section class="band" id="skills">
-    <div class="wrap"><SkillsTable lang={lang} /></div>
+  <!-- 5. Compétences, parcours -->
+  <section class="sec" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head grid">
+        <h2 class="l" id="skills-title">{ui.skills.title[lang]}</h2>
+        <div class="intro r"><p>{ui.skills.intro[lang]}</p></div>
+      </div>
+      <SkillsTable lang={lang} />
+    </div>
   </section>
 
-  <section class="band" id="experience">
+  <section class="sec" aria-labelledby="path-title">
     <div class="wrap">
-      <div class="sechead">
-        <h2>{ui.cv.teaser[lang]}</h2>
-        <p>{ui.cv.intro[lang]} <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}</a></p>
+      <div class="sec-head grid">
+        <h2 class="l" id="path-title">{ui.cv.teaser[lang]}</h2>
+        <div class="intro r">
+          <p>{ui.cv.intro[lang]}</p>
+          <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}<Arrow /></a>
+        </div>
       </div>
-      <Timeline lang={lang} items={recent} />
+      <Timeline lang={lang} items={recent} axis />
     </div>
   </section>
 

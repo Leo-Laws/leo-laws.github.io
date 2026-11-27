@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
 import { ui, path } from '../i18n/ui';
 ---
 <Base lang="en" title={ui.notFound.title.en}>
-  <section class="band">
-    <div class="wrap">
-      <h1 class="page">{ui.notFound.title.en}</h1>
-      <p class="subtitle"><a href={path('en')}>{ui.notFound.text.en}</a></p>
-      <p class="subtitle" lang="fr"><a href={path('fr')}>{ui.notFound.text.fr}</a></p>
+  <header class="wrap grid page-head">
+    <p class="kicker">404</p>
+    <h1>{ui.notFound.title.en}</h1>
+    <div class="intro">
+      <p><a class="more" href={path('en')}>{ui.notFound.text.en}<Arrow /></a></p>
+      <p lang="fr"><a class="more" href={path('fr')}>{ui.notFound.text.fr}<Arrow /></a></p>
     </div>
-  </section>
+  </header>
 </Base>
