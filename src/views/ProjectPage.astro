@@ -5,6 +5,7 @@ import Arrow from '../components/Arrow.astro';
 import Chart from '../components/Chart.astro';
 import Gallery from '../components/Gallery.astro';
 import { projectCharts } from '../data/charts';
+import { projectStories } from '../data/stories';
 import { projectMedia } from '../data/media';
 import { ui, path, type Lang } from '../i18n/ui';
 import { orgLang } from '../lib/lang';
@@ -17,6 +18,7 @@ const next = projects[i + 1];
 const group = p.group === 'work' ? ui.projects.work[lang] : ui.projects.university[lang];
 const tools = p.tools.map((t) => (typeof t === 'string' ? t : t[lang])).join(', ');
 const charts = projectCharts[p.slug] ?? [];
+const story = projectStories[p.slug] ?? [];
 const media = projectMedia[p.slug] ?? [];
 ---
 <Base lang={lang} title={p.title[lang]} description={p.teaser[lang]} p={`projects/${p.slug}/`} current="projects">
@@ -62,6 +64,19 @@ const media = projectMedia[p.slug] ?? [];
           <h2>{ui.projects.did[lang]}</h2>
           <ul>{p.actions[lang].map((a) => <li>{a}</li>)}</ul>
           {media.length > 0 && <Gallery lang={lang} items={media} />}
+
+          {story.length > 0 && (
+            <section class="story" aria-labelledby="story-title">
+              <h2 id="story-title">{ui.projects.story[lang]}</h2>
+              {story.map((sec) => (
+                <>
+                  <h3>{sec.h[lang]}</h3>
+                  {sec.p?.map((para) => <p>{para[lang]}</p>)}
+                  {sec.list && <ul>{sec.list[lang].map((li) => <li>{li}</li>)}</ul>}
+                </>
+              ))}
+            </section>
+          )}
 
           <h2>{ui.projects.results[lang]}</h2>
           <ul>{p.results[lang].map((r) => <li>{r}</li>)}</ul>

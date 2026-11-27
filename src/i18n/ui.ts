@@ -113,6 +113,7 @@ export const ui = {
     context: { en: 'Context', fr: 'Contexte' },
     did: { en: 'What I did', fr: 'Ce que j’ai fait' },
     results: { en: 'Results', fr: 'Résultats' },
+    story: { en: 'In detail', fr: 'En détail' },
     why: { en: 'Why it matters for a legal team', fr: 'Ce que ça apporte à une équipe juridique' },
     org: { en: 'Organisation', fr: 'Organisation' },
     when: { en: 'Setting', fr: 'Cadre' },

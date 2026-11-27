@@ -23,12 +23,14 @@ npm run build    # construit le site final dans le dossier dist/
 | E-mail, LinkedIn, PDF du CV, identifiant Formspree | `src/config.ts` |
 | Les essais (résumé, plan, propositions, sources, citation) | `src/data/essays.ts` |
 | Les projets d'avant le droit (SNCF, COGEP, BUT GEA) | `src/data/projects.ts` (source : `docs/contenu-but-gea.md`) |
+| La section « En détail » de chaque projet (récit complet, repris de l'ancien portfolio) | `src/data/stories.ts` |
+| Les mentions légales et la confidentialité | `src/data/legal.ts` (à relire : tu en es responsable) |
 | Faits clés, compétences, formation, expérience | `src/data/profile.ts` |
 | Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |
 | Les couleurs et la mise en page | `src/styles/global.css` (les couleurs sont en tête de fichier) |
 | Les polices | `src/layouts/Base.astro` (auto-hébergées avec `@fontsource`) |
 | La photo de l'accueil | remplace `public/photo.jpg` (format portrait 4:5) ; elle s'affiche à 220 px de large au plus (règle `.portrait.photo` de `global.css`), donc 440 px de large suffisent pour qu'elle reste nette sur les écrans haute densité ; avec une photo plus grande, cette largeur peut être augmentée ; sans ce fichier, un monogramme « LC » s'affiche |
-| Les graphiques des projets et du CV | `src/data/charts.ts` (chaque chiffre y est recopié tel quel depuis les données) |
+| Les graphiques des projets, du CV et de l'accueil (dont le parcours en un coup d'œil) | `src/data/charts.ts` (chaque chiffre y est recopié tel quel depuis les données ; les dates du parcours sont lues dans `profile.ts`) |
 | Les images des projets et les diplômes | `src/data/media.ts` et les fichiers dans `src/assets/media/` (optimisés automatiquement au build) |
 | Les animations | `src/styles/global.css`, section 14 ; elles se coupent d'elles-mêmes si le système demande de réduire les animations |
 | Le PDF du CV | remplace `public/cv/Leo_Coutif_CV.pdf` |

@@ -381,6 +381,8 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
 .text li { margin-bottom: .55em; padding-left: .35em; }
 .text li::marker { color: var(--accent); }
 .text h3 { margin: 32px 0 10px; font-size: 23px; font-weight: 500; }
+.story h3 { font-size: clamp(21px, 1.8vw, 24px); line-height: 1.25; }
+.story h2 + h3 { margin-top: 8px; }
 .text blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 1px solid var(--accent); font-style: italic; }
 
 /* Citation mise en valeur */
@@ -572,8 +574,10 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
 .gallery figure, .diplomas figure { margin: 0; }
 .gallery a { display: block; overflow: hidden; border: 1px solid var(--rule); }
 .gallery a:hover { border-color: var(--accent); }
-.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--surface); }
-.gallery.single img { aspect-ratio: auto; max-width: var(--measure); }
+/* les images seules gardent leur format (attributs width/height) ; en grille, un cadre 4:3 commun */
+.gallery img { display: block; width: 100%; height: auto; background: var(--surface); }
+.gallery:not(.single) img { aspect-ratio: 4 / 3; object-fit: contain; }
+.gallery.single a { max-width: var(--measure); }
 .gallery figcaption, .diplomas figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 @media (min-width: 640px) { .gallery:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
