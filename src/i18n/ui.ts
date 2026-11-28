@@ -31,6 +31,10 @@ export const ui = {
     skip: { en: 'Skip to content', fr: 'Aller au contenu' },
   },
   meta: {
+    ogAlt: {
+      en: 'Leo Coutif, LLM International Business Law, University College Cork: tech, data and digital regulation.',
+      fr: 'Leo Coutif, LLM International Business Law, University College Cork : droit du numérique, des données et de la régulation tech.',
+    },
     description: {
       en: 'Leo Coutif, LLM candidate in International Business Law at University College Cork. Writing samples on AI regulation, dark patterns, platform liability and trade marks. Seeking a summer 2027 legal internship in tech and data regulation.',
       fr: 'Leo Coutif, étudiant en LLM International Business Law à University College Cork. Travaux sur la régulation de l’IA, les dark patterns, la responsabilité des plateformes et le droit des marques. Recherche un stage juridique d’été 2027 en droit du numérique.',
@@ -84,6 +88,12 @@ export const ui = {
     authorities: { en: 'Authorities', fr: 'Sources' },
     quoteNote: { en: '', fr: 'Citation originale, en anglais' },
     request: { en: 'Request the full text', fr: 'Demander le texte complet' },
+    soon: {
+      en: 'My LLM coursework, on AI regulation, dark patterns, platform liability and trade marks, will be published here in December 2026, once it has been submitted. Until then, I am happy to send it on request.',
+      fr: 'Mes travaux de LLM, sur la régulation de l’IA, les dark patterns, la responsabilité des plateformes et le droit des marques, seront publiés ici en décembre 2026, une fois rendus. D’ici là, je peux vous les envoyer sur demande.',
+    },
+    soonAsk: { en: 'Ask for the essays', fr: 'Demander les essais' },
+    soonSubject: { en: 'Essays request', fr: 'Demande des essais' },
     module: { en: 'Module', fr: 'Module' },
     format: { en: 'Format', fr: 'Format' },
     length: { en: 'Length', fr: 'Longueur' },

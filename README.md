@@ -20,7 +20,7 @@ npm run build    # construit le site final dans le dossier dist/
 
 | Je veux changer… | Fichier |
 | --- | --- |
-| E-mail, LinkedIn, PDF du CV, identifiant Formspree | `src/config.ts` |
+| E-mail, LinkedIn, PDF du CV, identifiant Formspree, essais publiés ou non (`ESSAYS_PUBLIC`) | `src/config.ts` |
 | Les essais (résumé, plan, propositions, sources, citation) | `src/data/essays.ts` |
 | Les projets d'avant le droit (SNCF, COGEP, BUT GEA) | `src/data/projects.ts` (source : `docs/contenu-but-gea.md`) |
 | La section « En détail » de chaque projet (récit complet, repris de l'ancien portfolio) | `src/data/stories.ts` |
@@ -29,11 +29,12 @@ npm run build    # construit le site final dans le dossier dist/
 | Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |
 | Les couleurs et la mise en page | `src/styles/global.css` (les couleurs sont en tête de fichier) |
 | Les polices | `src/layouts/Base.astro` (auto-hébergées avec `@fontsource`) |
-| La photo de l'accueil | remplace `public/photo.jpg` (format portrait 4:5) ; elle s'affiche à 220 px de large au plus (règle `.portrait.photo` de `global.css`), donc 440 px de large suffisent pour qu'elle reste nette sur les écrans haute densité ; avec une photo plus grande, cette largeur peut être augmentée ; sans ce fichier, un monogramme « LC » s'affiche |
+| La photo de l'accueil | remplace `public/photo.jpg` (format portrait 4:5, 628 × 785 px actuellement, sans métadonnées) et mets ses dimensions dans `src/components/Portrait.astro` ; elle s'affiche à 220 px de large au plus (règle `.portrait.photo` de `global.css`) ; sans ce fichier, un monogramme « LC » s'affiche. Regénère ensuite l'image d'aperçu (ligne suivante) |
+| L'image d'aperçu au partage (LinkedIn, e-mail) et l'icône iPhone | `scripts/og/og.html`, puis `node scripts/og/build-og.cjs` : écrit `public/og-en.jpg`, `public/og-fr.jpg` et `public/apple-touch-icon.png` |
 | Les graphiques des projets, du CV et de l'accueil (dont le parcours en un coup d'œil) | `src/data/charts.ts` (chaque chiffre y est recopié tel quel depuis les données ; les dates du parcours sont lues dans `profile.ts`) |
 | Les images des projets et les diplômes | `src/data/media.ts` et les fichiers dans `src/assets/media/` (optimisés automatiquement au build) |
 | Les animations | `src/styles/global.css`, section 14 ; elles se coupent d'elles-mêmes si le système demande de réduire les animations |
-| Le PDF du CV | remplace `public/cv/Leo_Coutif_CV.pdf` |
+| Le PDF du CV | `scripts/cv/cv-en.html`, puis `node scripts/cv/build-pdf.cjs` : écrit `public/cv/Leo_Coutif_CV.pdf` (une page A4, sans adresse ni téléphone ; le script prévient si le texte dépasse la page) |
 | L'adresse du site | `site.config.mjs` |
 
 Chaque texte existe en deux versions, `en` et `fr` : pense à modifier les deux.
@@ -46,19 +47,22 @@ Sur les pages françaises, les espaces insécables avant « : ; ! ? », après �
 
 L'onglet « Notes / Veille » a été retiré du site : il ne contenait encore aucun article. Pour le rétablir, il suffit de récupérer dans l'historique Git (avant le commit qui l'a retiré) les fichiers `src/pages/notes/`, `src/pages/fr/notes/`, `src/views/NotesIndex.astro`, `src/views/NotePage.astro`, `src/data/notes.ts` et `docs/modele-article.md`, puis de remettre le lien dans le menu (`src/layouts/Base.astro`).
 
-## Activer le formulaire de contact
+## Formulaire de contact
 
-1. Crée un compte gratuit sur [formspree.io](https://formspree.io) et un nouveau formulaire.
-2. Copie son identifiant (la fin de l'adresse `https://formspree.io/f/XXXXXXXX`).
-3. Colle-le dans `FORMSPREE_ID` dans `src/config.ts`.
+Il est actif : les messages passent par Formspree (identifiant dans `FORMSPREE_ID`, `src/config.ts`).
+Si tu le vides, le bouton d'envoi est désactivé et la page affiche ton e-mail.
 
-Tant que l'identifiant est vide, le bouton d'envoi est désactivé et la page affiche ton e-mail.
+## Essais masqués jusqu'au 8 décembre 2026
+
+Tant que `ESSAYS_PUBLIC` vaut `false` dans `src/config.ts`, les pages d'essais ne sont pas publiées :
+la page « Travaux écrits » et l'accueil indiquent qu'ils seront en ligne en décembre et disponibles sur demande.
+Une fois les essais rendus, passe la valeur à `true` : tout réapparaît tel quel (pages, liste, plan du site).
+
+Le texte des essais reste visible dans le code du dépôt public (`src/data/essays.ts`) et dans son historique.
 
 ## Mettre le site en ligne sur GitHub Pages
 
-Le code est déjà dans le dépôt `Leo-Laws/leo-laws.github.io`, qui est **privé** : tant qu'il l'est, rien n'est publié.
-
-Pour mettre le site en ligne (après le 8 décembre 2026) :
+Le site est en ligne depuis le 28 novembre 2026. Pour mémoire, les étapes suivies :
 
 1. Dépôt > **Settings > General > Danger Zone > Change visibility** : passe-le en **Public**.
 2. Dépôt > **Settings > Pages > Build and deployment > Source : GitHub Actions**.
@@ -69,10 +73,8 @@ Pour mettre le site en ligne (après le 8 décembre 2026) :
 Pour un nom de domaine personnel (ex. `leocoutif.com`) : achète-le, ajoute-le dans **Settings > Pages > Custom domain**,
 puis mets la même adresse dans `SITE_URL`.
 
-## À vérifier avant de rendre le site public (après le 8 décembre 2026)
+## À faire après le 8 décembre 2026
 
-- [ ] Les essais ont été rendus : les citations peuvent être en ligne sans risque de correspondance Turnitin.
+- [ ] Les essais ont été rendus : passe `ESSAYS_PUBLIC` à `true` dans `src/config.ts`.
 - [ ] Les citations correspondent bien aux versions rendues (surtout l'essai Digital Fairness Act).
-- [ ] Le PDF du CV : il contient ton adresse postale et ton numéro de téléphone. Remplace-le par une version sans, si tu préfères.
-- [ ] Formspree est configuré, ou tu acceptes que la page Contact renvoie vers ton e-mail.
 - [ ] Les notes obtenues aux essais, si tu veux les afficher une fois publiées.
