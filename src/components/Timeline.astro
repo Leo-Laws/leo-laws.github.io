@@ -1,18 +1,19 @@
 ---
+// Parcours, dates en colonne étroite (CV).
 import type { Lang } from '../i18n/ui';
 import type { TimelineItem } from '../data/profile';
 interface Props { lang: Lang; items: TimelineItem[] }
 const { lang, items } = Astro.props;
 ---
-<ul class="time">
+<ol class="time">
   {items.map((t) => (
     <li>
-      <b>{t.when}</b>
+      <p class="when">{t.when}</p>
       <div>
-        <strong>{t.what[lang]}</strong>
+        <h3>{t.what[lang]}</h3>
         <p class="where">{t.where[lang]}</p>
-        <p>{t.detail[lang]}</p>
+        <p class="detail">{t.detail[lang]}</p>
       </div>
     </li>
   ))}
-</ul>
+</ol>

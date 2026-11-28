@@ -1,0 +1,36 @@
+---
+// Liste sobre à filets : étiquette et repères à gauche, titre et une phrase à droite.
+// Toute la ligne est cliquable (le lien du titre la recouvre).
+import Arrow from './Arrow.astro';
+
+export interface Entry {
+  href: string;
+  label?: string;                         // domaine ou organisation
+  labelLang?: string;
+  meta?: { text: string; lang?: string }[];
+  title: string;
+  titleLang?: string;
+  sub?: string;                           // ex. titre traduit
+  text?: string;
+  id?: string;
+}
+interface Props { items: Entry[]; level?: 2 | 3 }
+const { items, level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
+---
+<ol class="entries">
+  {items.map((it, i) => (
+    <li class="entry grid" id={it.id} data-reveal style={`--d:${Math.min(i, 3)}`}>
+      <div class="meta l">
+        {it.label && <span class="kicker" lang={it.labelLang}>{it.label}</span>}
+        {it.meta?.map((m) => <span lang={m.lang}>{m.text}</span>)}
+      </div>
+      <div class="entry-body r">
+        <H><a class="stretch" href={it.href} lang={it.titleLang}>{it.title}</a></H>
+        {it.sub && <p class="sub">{it.sub}</p>}
+        {it.text && <p class="text">{it.text}</p>}
+      </div>
+      <span class="go"><Arrow /></span>
+    </li>
+  ))}
+</ol>

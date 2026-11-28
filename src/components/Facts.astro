@@ -1,0 +1,18 @@
+---
+// Faits clés en bandeau à filets : disponibilité, pays visés, langues, statut.
+import { ui, type Lang } from '../i18n/ui';
+import { facts } from '../data/profile';
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+---
+<section class:list={['wrap', cls]} aria-labelledby="facts-title">
+  <h2 class="sr" id="facts-title">{ui.home.facts[lang]}</h2>
+  <dl class="facts" data-reveal>
+    {facts.slice(0, 4).map((f) => (
+      <div class="fact">
+        <dt class="label">{f.k[lang]}</dt>
+        <dd>{f.v[lang]}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

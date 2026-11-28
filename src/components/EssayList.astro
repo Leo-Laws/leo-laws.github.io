@@ -1,0 +1,23 @@
+---
+import EntryList from './EntryList.astro';
+import { path, type Lang } from '../i18n/ui';
+import { enOn } from '../lib/lang';
+import { firstSentence } from '../lib/text';
+import { essays } from '../data/essays';
+// compact (accueil) : domaine et module à gauche, titre et une phrase à droite.
+interface Props { lang: Lang; level?: 2 | 3; compact?: boolean }
+const { lang, level = 3, compact = false } = Astro.props;
+const items = essays.map((e) => ({
+  id: e.slug,
+  href: path(lang, `essays/${e.slug}/`),
+  label: e.badge[lang],
+  meta: compact
+    ? [{ text: e.module, lang: enOn(lang) }]
+    : [{ text: e.module, lang: enOn(lang) }, { text: `${e.code} · ${e.kind[lang]}` }],
+  title: e.title,
+  titleLang: enOn(lang),
+  sub: lang === 'fr' ? e.titleFr : undefined,
+  text: compact ? firstSentence(e.teaser[lang]) : e.teaser[lang],
+}));
+---
+<EntryList items={items} level={level} />

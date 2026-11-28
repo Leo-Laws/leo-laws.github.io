@@ -1,7 +1,8 @@
 # Site portfolio de Leo Coutif
 
 Site personnel bilingue (anglais / français) qui présente mes travaux de LLM aux recruteurs :
-accueil avec le plan des lignes, une page par essai, CV, veille juridique et formulaire de contact.
+accueil, une page par essai et par projet, CV et formulaire de contact.
+Style : cabinet d'avocats classique sur une grille suisse (ivoire, encre, vert sapin, Cormorant Garamond et Inter).
 
 Construit avec [Astro](https://astro.build) : un site statique, rapide, sans serveur, hébergé gratuitement sur GitHub Pages.
 
@@ -22,20 +23,28 @@ npm run build    # construit le site final dans le dossier dist/
 | E-mail, LinkedIn, PDF du CV, identifiant Formspree | `src/config.ts` |
 | Les essais (résumé, plan, propositions, sources, citation) | `src/data/essays.ts` |
 | Les projets d'avant le droit (SNCF, COGEP, BUT GEA) | `src/data/projects.ts` (source : `docs/contenu-but-gea.md`) |
-| Le plan des lignes de l'accueil | `src/data/profile.ts` (`mapLines`) |
+| La section « En détail » de chaque projet (récit complet, repris de l'ancien portfolio) | `src/data/stories.ts` |
+| Les mentions légales et la confidentialité | `src/data/legal.ts` (à relire : tu en es responsable) |
 | Faits clés, compétences, formation, expérience | `src/data/profile.ts` |
 | Les textes de l'interface (titres, boutons) en anglais et en français | `src/i18n/ui.ts` |
-| Les couleurs et la mise en page | `src/styles/global.css` |
+| Les couleurs et la mise en page | `src/styles/global.css` (les couleurs sont en tête de fichier) |
+| Les polices | `src/layouts/Base.astro` (auto-hébergées avec `@fontsource`) |
+| La photo de l'accueil | remplace `public/photo.jpg` (format portrait 4:5) ; elle s'affiche à 220 px de large au plus (règle `.portrait.photo` de `global.css`), donc 440 px de large suffisent pour qu'elle reste nette sur les écrans haute densité ; avec une photo plus grande, cette largeur peut être augmentée ; sans ce fichier, un monogramme « LC » s'affiche |
+| Les graphiques des projets, du CV et de l'accueil (dont le parcours en un coup d'œil) | `src/data/charts.ts` (chaque chiffre y est recopié tel quel depuis les données ; les dates du parcours sont lues dans `profile.ts`) |
+| Les images des projets et les diplômes | `src/data/media.ts` et les fichiers dans `src/assets/media/` (optimisés automatiquement au build) |
+| Les animations | `src/styles/global.css`, section 14 ; elles se coupent d'elles-mêmes si le système demande de réduire les animations |
 | Le PDF du CV | remplace `public/cv/Leo_Coutif_CV.pdf` |
 | L'adresse du site | `site.config.mjs` |
 
 Chaque texte existe en deux versions, `en` et `fr` : pense à modifier les deux.
 
-## Ajouter un article de veille
+## Typographie française
 
-1. Copie `docs/modele-article.md` dans `src/content/notes/en/` ou `src/content/notes/fr/`.
-2. Renomme-le (ex. `omnibus-ai-act.md`), remplis le titre, la date et le résumé.
-3. Passe `draft: true` à `draft: false`, puis envoie la modification sur GitHub : le site se met à jour tout seul.
+Sur les pages françaises, les espaces insécables avant « : ; ! ? », après « et dans les nombres (« 7 000 € », « 25 % ») sont ajoutées automatiquement au build (`src/middleware.ts`).
+
+## Section « Veille » retirée
+
+L'onglet « Notes / Veille » a été retiré du site : il ne contenait encore aucun article. Pour le rétablir, il suffit de récupérer dans l'historique Git (avant le commit qui l'a retiré) les fichiers `src/pages/notes/`, `src/pages/fr/notes/`, `src/views/NotesIndex.astro`, `src/views/NotePage.astro`, `src/data/notes.ts` et `docs/modele-article.md`, puis de remettre le lien dans le menu (`src/layouts/Base.astro`).
 
 ## Activer le formulaire de contact
 

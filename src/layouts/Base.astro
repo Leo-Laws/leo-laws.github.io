@@ -1,7 +1,17 @@
 ---
-import '@fontsource/figtree/400.css';
-import '@fontsource/figtree/600.css';
-import '@fontsource/figtree/800.css';
+// Polices auto-hébergées (aucun appel à Google Fonts).
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-ext-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-ext-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-ext-500-italic.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-ext-500.css';
+import serif500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import sans400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import { ui, path, asset, other, type Lang } from '../i18n/ui';
 import { PERSON } from '../config';
@@ -12,7 +22,7 @@ interface Props {
   description?: string;
   p?: string;              // chemin de la page sans préfixe de langue, ex. 'essays/'
   altP?: string;           // chemin équivalent dans l'autre langue, si différent
-  current?: 'essays' | 'projects' | 'cv' | 'notes' | 'contact' | '';
+  current?: 'home' | 'essays' | 'projects' | 'cv' | 'contact' | '';
 }
 const { lang, title, description, p = '', altP, current = '' } = Astro.props;
 const o = other(lang);
@@ -24,10 +34,10 @@ const there = path(o, altP ?? p);
 const enUrl = site + path('en', lang === 'en' ? p : (altP ?? p));
 const frUrl = site + path('fr', lang === 'fr' ? p : (altP ?? p));
 const links = [
+  { key: 'home', href: path(lang), label: ui.nav.home[lang] },
   { key: 'essays', href: path(lang, 'essays/'), label: ui.nav.essays[lang] },
   { key: 'projects', href: path(lang, 'projects/'), label: ui.nav.projects[lang] },
   { key: 'cv', href: path(lang, 'cv/'), label: ui.nav.cv[lang] },
-  { key: 'notes', href: path(lang, 'notes/'), label: ui.nav.notes[lang] },
   { key: 'contact', href: path(lang, 'contact/'), label: ui.nav.contact[lang] },
 ];
 const year = new Date().getFullYear();
@@ -36,6 +46,7 @@ const year = new Date().getFullYear();
 <html lang={lang}>
 <head>
   <meta charset="utf-8">
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={desc}>
@@ -45,40 +56,85 @@ const year = new Date().getFullYear();
   <link rel="alternate" hreflang="x-default" href={enUrl}>
   <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')}>
   <link rel="sitemap" href={asset('sitemap-index.xml')}>
+  <link rel="preload" href={serif500} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={desc}>
   <meta property="og:url" content={site + here}>
   <meta property="og:locale" content={lang === 'en' ? 'en_IE' : 'fr_FR'}>
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
 </head>
 <body>
-  <div class="lines" aria-hidden="true"></div>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href={path(lang)}>
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9.5" fill="none" stroke="currentColor" stroke-width="5"/></svg>
-        {PERSON.name}
-      </a>
-      <nav aria-label={ui.nav.menu[lang]}>
+  <a class="skip" href="#main">{ui.nav.skip[lang]}</a>
+  <header class="site-head">
+    <div class="wrap"><div class="head-in">
+      <a class="brand" href={path(lang)}>{PERSON.name}</a>
+      <nav class="site-nav" aria-label={ui.nav.menu[lang]}>
         <ul>
           {links.map((l) => (
-            <li><a class="l" href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
+            <li><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
           ))}
         </ul>
       </nav>
       <a class="lang" href={there} hreflang={o} lang={o} title={ui.nav.switchTo[lang]}>{ui.nav.switchShort[lang]}<span class="sr"> – {ui.nav.switchTo[lang]}</span></a>
-    </div>
+    </div></div>
   </header>
-  <main>
+  <main id="main" tabindex="-1">
     <slot />
   </main>
-  <footer class="foot">
-    <div class="wrap">
-      <span>© {year} {PERSON.name}. {ui.footer.rights[lang]}</span>
-      <span><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a> · <a href={PERSON.linkedin}>LinkedIn</a></span>
-    </div>
+  <footer class="site-foot">
+    <div class="wrap"><div class="foot-in">
+      <p>© {year} {PERSON.name}. {ui.footer.rights[lang]}</p>
+      <p class="foot-links"><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a><a href={PERSON.linkedin}>LinkedIn</a><a href={path(lang, 'legal/')}>{ui.footer.legal[lang]}</a></p>
+    </div></div>
   </footer>
+  <script>
+    // Apparition en douceur des blocs marqués data-reveal, une seule fois, à l'entrée dans l'écran.
+    // Sans IntersectionObserver ou si l'utilisateur réduit les animations : tout s'affiche aussitôt.
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Chiffres clés : ils défilent de 0 à leur valeur, puis le texte d'origine est remis tel quel.
+    // Les lecteurs d'écran lisent toujours la valeur finale (copie masquée visuellement).
+    const NUM = /\d{1,3}(?:[,\u00a0\u202f ]\d{3})+|\d+/;
+    const countUp = (root: Element) => {
+      root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        const text = el.textContent ?? '';
+        const m = text.match(NUM);
+        const target = m ? Number(m[0].replace(/\D/g, '')) : 0;
+        if (!m || target < 2) return;
+        const sep = m[0].match(/[,\u00a0\u202f ]/)?.[0] ?? '';
+        const head = text.slice(0, m.index), tail = text.slice((m.index ?? 0) + m[0].length);
+        const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+        const sr = document.createElement('span');
+        sr.className = 'sr'; sr.textContent = text;
+        const shown = document.createElement('span');
+        shown.setAttribute('aria-hidden', 'true');
+        el.replaceChildren(sr, shown);
+        const t0 = performance.now(), dur = 1500;
+        const step = (now: number) => {
+          const p = Math.min(1, (now - t0) / dur);
+          shown.textContent = head + fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))) + tail;
+          if (p < 1) requestAnimationFrame(step); else el.textContent = text;
+        };
+        requestAnimationFrame(step);
+      });
+    };
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('in'); countUp(e.target); io.unobserve(e.target); }
+        }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+      items.forEach((el) => io.observe(el));
+      // Impression : tout afficher
+      window.addEventListener('beforeprint', () => items.forEach((el) => el.classList.add('in')));
+    }
+  </script>
 </body>
 </html>

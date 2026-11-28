@@ -1,0 +1,35 @@
+---
+// Parcours en un coup d'œil : une ligne par étape sur un axe des années.
+// Chaque date est aussi écrite en toutes lettres à droite de sa ligne (le tracé est décoratif
+// pour les lecteurs d'écran). Les barres se déploient l'une après l'autre à l'apparition.
+import { pathRows, pathTitle, pathNote } from '../data/charts';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const min = Math.min(...pathRows.map((r) => r.start));
+const max = Math.max(...pathRows.map((r) => r.end));
+const span = Math.max(1, max - min);
+const f = (y: number) => ((y - min) / span).toFixed(4);
+const years = Array.from({ length: span + 1 }, (_, i) => min + i);
+---
+<figure class="chart chart-path" data-reveal>
+  <figcaption>
+    <span class="chart-title">{pathTitle[lang]}</span>
+    <span class="chart-note">{pathNote[lang]}</span>
+  </figcaption>
+  <ol class="bars path" style={`--n:${span}`}>
+    {pathRows.map((r, i) => (
+      <li class:list={[{ pt: r.start === r.end, goal: r.goal }]} style={`--s:${f(r.start)};--e:${f(r.end)};--i:${i}`}>
+        <span class="bl">{r.label[lang]}</span>
+        <span class="bt" aria-hidden="true"><span class="bar"></span></span>
+        <span class="bv">{r.when[lang]}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="axis" aria-hidden="true">
+    <span class="ax">
+      {years.map((y) => <span style={`--p:${f(y)}`}>{y}</span>)}
+    </span>
+  </div>
+</figure>

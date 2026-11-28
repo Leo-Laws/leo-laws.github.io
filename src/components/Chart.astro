@@ -1,0 +1,74 @@
+---
+// Graphique sobre et accessible : chaque valeur est écrite en toutes lettres à côté de
+// sa barre (les barres sont décoratives pour les lecteurs d'écran). Les barres se
+// déploient quand le graphique entre à l'écran, et les chiffres clés défilent jusqu'à
+// leur valeur (voir Base.astro et global.css).
+import type { Chart } from '../data/charts';
+import type { Lang } from '../i18n/ui';
+interface Props { chart: Chart; lang: Lang }
+const { chart: c, lang } = Astro.props;
+
+const ratio = (v: number, max: number) => Math.max(0, Math.min(1, v / max)).toFixed(4);
+const maxOf = (rows: { value: number }[]) => Math.max(...rows.map((r) => Math.abs(r.value)));
+const total = c.kind === 'segments' ? c.parts.reduce((a, p) => a + p.value, 0) : 0;
+---
+{c.kind === 'figures' ? (
+  c.title ? (
+    <figure class="chart chart-figures" data-reveal>
+      <figcaption>
+        <span class="chart-title">{c.title[lang]}</span>
+        {c.note && <span class="chart-note">{c.note[lang]}</span>}
+      </figcaption>
+      <ul class="kpis" style={`--n:${Math.min(3, c.items.length)}`}>
+        {c.items.map((it) => (
+          <li><span class="kpi-v">{it.pre && <span class="kpi-pre">{it.pre[lang]} </span>}<span data-count>{it.shown[lang]}</span></span><span class="kpi-l">{it.label[lang]}</span></li>
+        ))}
+      </ul>
+    </figure>
+  ) : (
+    <ul class="kpis" style={`--n:${Math.min(3, c.items.length)}`} data-reveal>
+      {c.items.map((it) => (
+        <li><span class="kpi-v">{it.pre && <span class="kpi-pre">{it.pre[lang]} </span>}<span data-count>{it.shown[lang]}</span></span><span class="kpi-l">{it.label[lang]}</span></li>
+      ))}
+    </ul>
+  )
+) : (
+  <figure class={`chart chart-${c.kind}`} data-reveal>
+    <figcaption>
+      <span class="chart-title">{c.title[lang]}</span>
+      {c.note && <span class="chart-note">{c.note[lang]}</span>}
+    </figcaption>
+
+    {(c.kind === 'bars' || c.kind === 'negative') && (
+      <ul class={`bars${c.kind === 'bars' && c.track ? ' tracked' : ''}`}>
+        {c.rows.map((r, i) => (
+          <li class={r.context ? 'ctx' : undefined} style={`--v:${ratio(Math.abs(r.value), c.kind === 'bars' && c.max ? c.max : maxOf(c.rows))};--i:${i}`}>
+            <span class="bl">{r.label[lang]}</span>
+            <span class="bt" aria-hidden="true"><span class="bar"></span></span>
+            <span class="bv">{r.shown[lang]}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {c.kind === 'meter' && (
+      <div class="meter" style={`--v:${ratio(c.value, c.max)}`}>
+        <span class="bt" aria-hidden="true"><span class="bar"></span></span>
+        <p class="bv">{c.shown[lang]}</p>
+      </div>
+    )}
+
+    {c.kind === 'segments' && (
+      <>
+        <div class="seg" role="img" aria-label={c.parts.map((p) => `${p.label[lang]} ${p.value}`).join(', ')}>
+          {c.parts.map((p, i) => (
+            <span class={`s s${i}`} style={`flex-grow:${(p.value / total).toFixed(4)}`}><span class="sv">{p.value}</span></span>
+          ))}
+        </div>
+        <ul class="legend">
+          {c.parts.map((p, i) => <li><i class={`key s${i}`} aria-hidden="true"></i>{p.label[lang]}</li>)}
+        </ul>
+      </>
+    )}
+  </figure>
+)}

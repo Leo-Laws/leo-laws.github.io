@@ -1,74 +1,112 @@
 ---
 import Base from '../layouts/Base.astro';
-import MetroMap from '../components/MetroMap.astro';
-import EssayRoute from '../components/EssayRoute.astro';
-import SkillsTable from '../components/SkillsTable.astro';
-import ContactBand from '../components/ContactBand.astro';
-import Timeline from '../components/Timeline.astro';
+import Portrait from '../components/Portrait.astro';
+import Facts from '../components/Facts.astro';
+import EssayList from '../components/EssayList.astro';
 import ProjectList from '../components/ProjectList.astro';
+import SkillsTable from '../components/SkillsTable.astro';
+import PathChart from '../components/PathChart.astro';
+import Chart from '../components/Chart.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Arrow from '../components/Arrow.astro';
 import { projects, featuredProjects } from '../data/projects';
-import { ui, path, type Lang } from '../i18n/ui';
+import { ui, path, asset, type Lang } from '../i18n/ui';
+import { enOn } from '../lib/lang';
 import { PERSON } from '../config';
-import { facts, education, experience } from '../data/profile';
+import { homeFigures } from '../data/charts';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const recent = [education[0], experience[0], experience[1]];
 const featured = featuredProjects.map((slug) => projects.find((p) => p.slug === slug)!);
+
+// Données structurées pour les moteurs de recherche (schema.org/Person), sans aucune donnée nouvelle.
+const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PERSON.name,
+  url: site + path(lang),
+  email: `mailto:${PERSON.email}`,
+  sameAs: [PERSON.linkedin],
+  description: ui.hero.tagline[lang],
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Université Paris Cité' }],
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University College Cork' },
+  knowsLanguage: ['fr', 'en'],
+  knowsAbout: ['Data protection', 'GDPR', 'EU digital regulation', 'AI regulation', 'Intellectual property'],
+};
 ---
-<Base lang={lang}>
-  <section class="band">
-    <div class="wrap hero">
-      <div>
-        <h1>{PERSON.name}</h1>
-        <p class="lead">{ui.hero.lead[lang]}</p>
+<Base lang={lang} current="home">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(person)}></script>
+  <!-- 1. Nom, sous-titre, boutons, photo -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <p class="kicker" lang={enOn(lang)}>{ui.hero.kicker[lang]}</p>
+        <h1 class="display">{PERSON.name}</h1>
+        <p class="tagline">{ui.hero.tagline[lang]}</p>
         <div class="cta">
-          <a class="btn solid" href={path(lang, 'contact/')}>{ui.hero.email[lang]}</a>
-          <a class="btn" href={path(lang, 'cv/')}>{ui.hero.cv[lang]}</a>
-          <a class="btn" href={PERSON.linkedin}>LinkedIn</a>
+          <a class="btn solid" href={path(lang, 'contact/')}>{ui.hero.contact[lang]}</a>
+          <a class="btn" href={asset(PERSON.cvPdf)}>{ui.hero.download[lang]}</a>
         </div>
-        <p class="mail">{PERSON.email}</p>
       </div>
-      <dl class="facts">
-        {facts.map((f) => <><dt>{f.k[lang]}</dt><dd>{f.v[lang]}</dd></>)}
-      </dl>
+      <Portrait lang={lang} />
     </div>
   </section>
 
-  <section class="band" id="map" style="padding-top:8px">
-    <div class="wrap"><MetroMap lang={lang} /></div>
-  </section>
+  <!-- 2. Faits clés -->
+  <Facts lang={lang} />
 
-  <section class="band" id="writing">
+  <!-- 3. Sélection de travaux -->
+  <section class="sec" aria-labelledby="writing-title">
     <div class="wrap">
-      <div class="sechead">
-        <h2>{ui.essays.title[lang]}</h2>
-        <p>{ui.essays.intro[lang]}</p>
+      <div class="sec-head" data-reveal>
+        <div>
+          <h2 id="writing-title">{ui.home.writing[lang]}</h2>
+          <p class="intro">{ui.home.writingIntro[lang]}</p>
+        </div>
+        <a class="more" href={path(lang, 'essays/')}>{ui.essays.all[lang]}<Arrow /></a>
       </div>
-      <EssayRoute lang={lang} />
+      <EssayList lang={lang} compact />
     </div>
   </section>
 
-  <section class="band" id="projects">
+  <!-- 4. Avant le droit -->
+  <section class="sec" aria-labelledby="before-title">
     <div class="wrap">
-      <div class="sechead">
-        <h2>{ui.projects.homeTitle[lang]}</h2>
-        <p>{ui.projects.homeIntro[lang]} <a class="more" href={path(lang, 'projects/')}>{ui.projects.all[lang]}</a></p>
+      <div class="sec-head" data-reveal>
+        <div>
+          <h2 id="before-title">{ui.home.before[lang]}</h2>
+          <p class="intro">{ui.projects.homeIntro[lang]}</p>
+        </div>
+        <a class="more" href={path(lang, 'projects/')}>{ui.projects.all[lang]}<Arrow /></a>
       </div>
-      <ProjectList lang={lang} items={featured} />
+      <Chart chart={homeFigures} lang={lang} />
+      <ProjectList lang={lang} items={featured} compact />
     </div>
   </section>
 
-  <section class="band" id="skills">
-    <div class="wrap"><SkillsTable lang={lang} /></div>
+  <!-- 5. Compétences, parcours (graphique) -->
+  <section class="sec" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <h2 id="skills-title">{ui.skills.title[lang]}</h2>
+          <p class="intro">{ui.skills.intro[lang]}</p>
+        </div>
+      </div>
+      <SkillsTable lang={lang} />
+    </div>
   </section>
 
-  <section class="band" id="experience">
+  <section class="sec" aria-labelledby="path-title">
     <div class="wrap">
-      <div class="sechead">
-        <h2>{ui.cv.teaser[lang]}</h2>
-        <p>{ui.cv.intro[lang]} <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}</a></p>
+      <div class="sec-head" data-reveal>
+        <div>
+          <h2 id="path-title">{ui.cv.teaser[lang]}</h2>
+          <p class="intro">{ui.cv.intro[lang]}</p>
+        </div>
+        <a class="more" href={path(lang, 'cv/')}>{ui.cv.teaserLink[lang]}<Arrow /></a>
       </div>
-      <Timeline lang={lang} items={recent} />
+      <PathChart lang={lang} />
     </div>
   </section>
 

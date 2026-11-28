@@ -1,0 +1,39 @@
+---
+// Mentions légales et confidentialité (textes dans src/data/legal.ts).
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../i18n/ui';
+import { PERSON } from '../config';
+import { legalTitle, legalIntro, legalUpdated, legalSections } from '../data/legal';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Découpe un paragraphe en morceaux : texte, lien e-mail ou passage en anglais.
+type Piece = { kind: 'text' | 'email' | 'en'; text: string };
+const pieces = (s: string): Piece[] =>
+  s.split(/(\{email\}|\[en:[^\]]+\])/).filter(Boolean).map((part) =>
+    part === '{email}' ? { kind: 'email', text: PERSON.email }
+      : part.startsWith('[en:') ? { kind: 'en', text: part.slice(4, -1) }
+      : { kind: 'text', text: part });
+---
+<Base lang={lang} title={legalTitle[lang]} p="legal/">
+  <header class="wrap grid page-head">
+    <h1>{legalTitle[lang]}</h1>
+    <p class="intro">{legalIntro[lang]}</p>
+  </header>
+  <div class="wrap legal">
+    {legalSections.map((s) => (
+      <section class="cv-sec grid" aria-labelledby={`legal-${s.id}`}>
+        <h2 class="l" id={`legal-${s.id}`}>{s.h[lang]}</h2>
+        <div class="r">
+          {s.p.map((para) => (
+            <p>{pieces(para[lang]).map((x) =>
+              x.kind === 'email' ? <a href={`mailto:${x.text}`}>{x.text}</a>
+              : x.kind === 'en' ? <span lang="en">{x.text}</span>
+              : x.text)}</p>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="legal-updated">{legalUpdated[lang]}</p>
+  </div>
+</Base>

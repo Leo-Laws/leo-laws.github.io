@@ -6,21 +6,25 @@ import { ui, type Lang } from '../i18n/ui';
 import { projects } from '../data/projects';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const work = projects.filter((p) => p.group === 'work');
-const uni = projects.filter((p) => p.group === 'university');
+const groups = [
+  { id: 'work', title: ui.projects.work[lang], items: projects.filter((p) => p.group === 'work') },
+  { id: 'university', title: ui.projects.university[lang], items: projects.filter((p) => p.group === 'university') },
+];
 ---
 <Base lang={lang} title={ui.projects.title[lang]} description={ui.projects.intro[lang]} p="projects/" current="projects">
-  <section class="band">
-    <div class="wrap">
-      <div class="sechead">
-        <h1 class="page">{ui.projects.title[lang]}</h1>
-        <p>{ui.projects.intro[lang]}</p>
+  <header class="wrap grid page-head">
+    <h1>{ui.projects.title[lang]}</h1>
+    <p class="intro">{ui.projects.intro[lang]}</p>
+  </header>
+  {groups.map((g) => (
+    <section class="sec" aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id={`${g.id}-title`}>{g.title}</h2>
+        </div>
+        <ProjectList lang={lang} items={g.items} />
       </div>
-      <h2 style="margin:8px 0 14px">{ui.projects.work[lang]}</h2>
-      <ProjectList lang={lang} items={work} />
-      <h2 style="margin:48px 0 14px">{ui.projects.university[lang]}</h2>
-      <ProjectList lang={lang} items={uni} />
-    </div>
-  </section>
+    </section>
+  ))}
   <ContactBand lang={lang} />
 </Base>

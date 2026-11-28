@@ -1,66 +1,107 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactBand from '../components/ContactBand.astro';
+import Arrow from '../components/Arrow.astro';
+import Chart from '../components/Chart.astro';
+import Gallery from '../components/Gallery.astro';
+import { projectCharts } from '../data/charts';
+import { projectStories } from '../data/stories';
+import { projectMedia } from '../data/media';
 import { ui, path, type Lang } from '../i18n/ui';
+import { orgLang } from '../lib/lang';
 import { projects, type Project } from '../data/projects';
 interface Props { lang: Lang; project: Project }
 const { lang, project: p } = Astro.props;
 const i = projects.findIndex((x) => x.slug === p.slug);
 const prev = projects[i - 1];
 const next = projects[i + 1];
-const color = p.group === 'work' ? 'blue' : 'green';
+const group = p.group === 'work' ? ui.projects.work[lang] : ui.projects.university[lang];
+const tools = p.tools.map((t) => (typeof t === 'string' ? t : t[lang])).join(', ');
+const charts = projectCharts[p.slug] ?? [];
+const story = projectStories[p.slug] ?? [];
+const media = projectMedia[p.slug] ?? [];
 ---
 <Base lang={lang} title={p.title[lang]} description={p.teaser[lang]} p={`projects/${p.slug}/`} current="projects">
   <article>
-    <section class="band" style={`--c:var(--${color});padding-bottom:12px`}>
-      <div class="wrap">
-        <p class="crumb"><a href={path(lang, 'projects/')}>{ui.projects.all[lang]}</a></p>
-        <div class="essayhead">
-          <div class="meta">
-            <span class={`badge ${color}`} style={`--c:var(--${color})`}>{p.group === 'work' ? ui.projects.work[lang] : ui.projects.university[lang]}</span>
-            <span>{p.org}</span>
-          </div>
-          <h1 class="page">{p.title[lang]}</h1>
-          <p class="subtitle">{p.teaser[lang]}</p>
+    <div class="progress" aria-hidden="true"></div>
+    <header class="wrap art-head">
+      <p class="crumb"><a href={path(lang, 'projects/')}><Arrow />{ui.projects.all[lang]}</a></p>
+      <div class="grid">
+        <p class="kicker">{group}</p>
+        <div class="titles">
+          <h1>{p.title[lang]}</h1>
+          <p class="standfirst">{p.teaser[lang]}</p>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="band" style="padding-top:40px">
-      <div class="wrap essay">
-        <div class="main">
-          <h2 class="h4">{ui.projects.context[lang]}</h2>
-          <p>{p.context[lang]}</p>
-          <h2 class="h4">{ui.projects.did[lang]}</h2>
-          <ul class="plain">{p.actions[lang].map((a) => <li>{a}</li>)}</ul>
-          <h2 class="h4">{ui.projects.results[lang]}</h2>
-          <ul class="plain">{p.results[lang].map((r) => <li>{r}</li>)}</ul>
-        </div>
-        <aside class="side">
-          {p.quote && (
-            <blockquote lang="fr">“{p.quote.fr}”
-              {lang === 'en' && <cite lang="en">{p.quote.en} · {ui.projects.quoteNote.en}</cite>}
-              {lang === 'fr' && <cite>{ui.projects.quoteNote.fr}</cite>}
-            </blockquote>
-          )}
+    <div class="wrap">
+      <div class="grid art-body">
+        <aside class="rail rail-facts" aria-labelledby="details-title">
+          <h2 class="label" id="details-title">{ui.projects.details[lang]}</h2>
           <dl>
-            <dt>{ui.projects.org[lang]}</dt><dd>{p.org}</dd>
-            <dt>{ui.projects.when[lang]}</dt><dd>{p.when[lang]}</dd>
-            <dt>{ui.projects.skill[lang]}</dt><dd>{p.skill[lang]}</dd>
-            {p.tools.length > 0 && <><dt>{ui.projects.tools[lang]}</dt><dd>{p.tools.map((t) => (typeof t === 'string' ? t : t[lang])).join(', ')}</dd></>}
+            <div class="item"><dt class="label">{ui.projects.org[lang]}</dt><dd lang={orgLang(p.org, lang)}>{p.org}</dd></div>
+            <div class="item"><dt class="label">{ui.projects.when[lang]}</dt><dd>{p.when[lang]}</dd></div>
+            <div class="item"><dt class="label">{ui.projects.skill[lang]}</dt><dd>{p.skill[lang]}</dd></div>
+            {tools && <div class="item"><dt class="label">{ui.projects.tools[lang]}</dt><dd>{tools}</dd></div>}
           </dl>
-          <h2 class="h4">{ui.projects.why[lang]}</h2>
-          <p>{p.why[lang]}</p>
         </aside>
-      </div>
-    </section>
 
-    <section class="band" style="padding-top:0">
-      <nav class="wrap pager" aria-label={ui.projects.all[lang]}>
-        <div>{prev && <a href={path(lang, `projects/${prev.slug}/`)}><span>{ui.projects.prev[lang]}</span><strong>{prev.title[lang]}</strong></a>}</div>
-        <div class="next">{next && <a href={path(lang, `projects/${next.slug}/`)}><span>{ui.projects.next[lang]}</span><strong>{next.title[lang]}</strong></a>}</div>
-      </nav>
-    </section>
+        <div class="text">
+          <h2>{ui.projects.context[lang]}</h2>
+          <p>{p.context[lang]}</p>
+
+          {p.quote && (
+            <figure class="pull" data-reveal>
+              <blockquote lang="fr"><p>«&nbsp;{p.quote.fr}&nbsp;»</p></blockquote>
+              <figcaption>
+                {lang === 'en' && <span class="tr">“{p.quote.en}”</span>}
+                {ui.projects.quoteNote[lang]}
+              </figcaption>
+            </figure>
+          )}
+
+          <h2>{ui.projects.did[lang]}</h2>
+          <ul>{p.actions[lang].map((a) => <li>{a}</li>)}</ul>
+          {media.length > 0 && <Gallery lang={lang} items={media} />}
+
+          {story.length > 0 && (
+            <section class="story" aria-labelledby="story-title">
+              <h2 id="story-title">{ui.projects.story[lang]}</h2>
+              {story.map((sec) => (
+                <>
+                  <h3>{sec.h[lang]}</h3>
+                  {sec.p?.map((para) => <p>{para[lang]}</p>)}
+                  {sec.list && <ul>{sec.list[lang].map((li) => <li>{li}</li>)}</ul>}
+                </>
+              ))}
+            </section>
+          )}
+
+          <h2>{ui.projects.results[lang]}</h2>
+          <ul>{p.results[lang].map((r) => <li>{r}</li>)}</ul>
+
+          {charts.length > 0 && (
+            <section class="figures" aria-labelledby="figures-title">
+              <h2 id="figures-title">{ui.projects.figures[lang]}</h2>
+              {charts.map((c) => <Chart chart={c} lang={lang} />)}
+            </section>
+          )}
+
+          <section class="callout" aria-labelledby="why-title">
+            <h2 class="kicker" id="why-title">{ui.projects.why[lang]}</h2>
+            <p>{p.why[lang]}</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <nav class="wrap pager" aria-label={ui.projects.all[lang]}>
+      <div class="grid">
+        {prev && <a class="prev" href={path(lang, `projects/${prev.slug}/`)}><span class="label"><Arrow />{ui.projects.prev[lang]}</span><strong>{prev.title[lang]}</strong></a>}
+        {next && <a class="next" href={path(lang, `projects/${next.slug}/`)}><span class="label">{ui.projects.next[lang]}<Arrow /></span><strong>{next.title[lang]}</strong></a>}
+      </div>
+    </nav>
   </article>
   <ContactBand lang={lang} />
 </Base>

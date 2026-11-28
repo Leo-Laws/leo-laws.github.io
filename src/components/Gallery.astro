@@ -1,0 +1,21 @@
+---
+// Images d'un projet (reprises de l'ancien portfolio), optimisées par Astro.
+// Chaque image s'ouvre en grand ; les diapositives et affiches sont montrées entières (sans recadrage).
+import { Image, getImage } from 'astro:assets';
+import { ui, type Lang } from '../i18n/ui';
+import type { Media } from '../data/media';
+interface Props { lang: Lang; items: Media[] }
+const { lang, items } = Astro.props;
+const fulls = await Promise.all(items.map((m) => getImage({ src: m.src, width: Math.min(1600, m.src.width), format: 'webp' })));
+---
+<div class:list={['gallery', { single: items.length === 1 }]} role="group" aria-label={ui.projects.images[lang]}>
+  {items.map((m, i) => (
+    <figure data-reveal>
+      <a href={fulls[i].src}>
+        <Image src={m.src} alt={m.alt[lang]} widths={[400, 800].filter((w) => w < m.src.width).concat(Math.min(m.src.width, 1200))} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw" loading="lazy" decoding="async" />
+        <span class="sr"> ({ui.cv.fullSize[lang]})</span>
+      </a>
+      <figcaption>{m.caption[lang]}</figcaption>
+    </figure>
+  ))}
+</div>

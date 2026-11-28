@@ -31,6 +31,15 @@ export const education: TimelineItem[] = [
     },
   },
   {
+    when: '2025 – 2026',
+    what: { en: 'English language studies', fr: 'Études d’anglais' },
+    where: { en: 'UCC Language Centre, Cork, Ireland', fr: 'UCC Language Centre, Cork, Irlande' },
+    detail: {
+      en: 'The English language school of University College Cork, from September 2025 to spring 2026, after moving to Ireland and before starting the LLM.',
+      fr: 'L’école de langue de University College Cork, de septembre 2025 au printemps 2026, après mon installation en Irlande et avant le LLM.',
+    },
+  },
+  {
     when: '2025',
     what: { en: 'Certificate, Learning AI Through Visualization', fr: 'Certificat « Learning AI Through Visualization »' },
     where: { en: 'Columbia University (Columbia+), online', fr: 'Columbia University (Columbia+), en ligne' },
@@ -60,6 +69,15 @@ export const education: TimelineItem[] = [
 ];
 
 export const experience: TimelineItem[] = [
+  {
+    when: '2026',
+    what: { en: 'Seasonal hospitality work', fr: 'Emplois saisonniers en restauration' },
+    where: { en: 'Costa Coffee, Brasserie du Château (Maffliers, France) and other establishments', fr: 'Costa Coffee, Brasserie du Château (Maffliers, France) et d’autres établissements' },
+    detail: {
+      en: 'Summer work from May to July 2026 in several restaurants and cafés, including Costa Coffee and the Brasserie du Château in Maffliers, France, between the language course and the start of the LLM.',
+      fr: 'Travail d’été de mai à juillet 2026 dans plusieurs établissements de restauration, dont Costa Coffee et la Brasserie du Château à Maffliers, entre les cours d’anglais et l’entrée en LLM.',
+    },
+  },
   {
     when: '2023 – 2025',
     what: { en: 'Fleet Manager and CSR Compliance (apprenticeship)', fr: 'Gestionnaire de flotte et conformité RSE (alternance)' },
@@ -123,29 +141,3 @@ export const profileText: T = {
   en: 'LLM student in International Business Law at University College Cork, with coursework in EU digital market regulation, tech and AI regulation, intellectual property and digital finance. Before law, a two-year apprenticeship at SNCF Voyageurs writing GDPR and compliance procedures, preceded by an apprenticeship in accounting. Seeking a legal or compliance internship in data protection and tech regulation from June 2027.',
   fr: 'Étudiant en LLM International Business Law à University College Cork, avec des cours en régulation du marché numérique européen, régulation des technologies et de l’IA, propriété intellectuelle et finance numérique. Avant le droit, deux ans d’alternance chez SNCF Voyageurs à rédiger des procédures RGPD et de conformité, après une alternance en comptabilité. Je recherche un stage juridique ou conformité en protection des données et régulation tech à partir de juin 2027.',
 };
-
-/* Plan des lignes : une ligne par essai, un arrêt par texte ou décision.
-   Deux arrêts avec la même clé sur deux lignes voisines, au même rang, forment une correspondance. */
-export interface MapStop { key: string; label: T }
-export interface MapLine { slug: string; line: 'amber' | 'red' | 'blue' | 'green'; name: T; stops: MapStop[] }
-
-const s = (key: string, en: string, fr = en): MapStop => ({ key, label: { en, fr } });
-
-export const mapLines: MapLine[] = [
-  {
-    slug: 'ai-regulation-irish-financial-services', line: 'amber', name: { en: 'AI & finance', fr: 'IA & finance' },
-    stops: [s('ccd', 'Consumer Credit Directive', 'Directive crédit aux consommateurs'), s('db', 'Dun & Bradstreet (CJEU)', 'Dun & Bradstreet (CJUE)'), s('gdpr', 'GDPR', 'RGPD'), s('aia', 'AI Act'), s('omni', 'Digital Omnibus on AI', 'Omnibus numérique IA'), s('cbi', 'Central Bank of Ireland', 'Banque centrale d’Irlande'), s('finma', 'FINMA (Switzerland)', 'FINMA (Suisse)')],
-  },
-  {
-    slug: 'digital-fairness-act-dark-patterns', line: 'red', name: { en: 'Consumers', fr: 'Consommateurs' },
-    stops: [s('ucpd', 'UCPD', 'Directive PCD'), s('crd', 'Consumer Rights Directive', 'Directive droits des consommateurs'), s('gdpr', 'GDPR', 'RGPD'), s('aia', 'AI Act'), s('dsa', 'DSA'), s('compass', 'Compass Banca (CJEU)', 'Compass Banca (CJUE)'), s('dfa', 'Digital Fairness Act proposal', 'Proposition de Digital Fairness Act')],
-  },
-  {
-    slug: 'article-17-copyright-platforms', line: 'blue', name: { en: 'Platforms', fr: 'Plateformes' },
-    stops: [s('ecd', 'E-Commerce Directive', 'Directive commerce électronique'), s('yt', 'YouTube & Cyando (CJEU)', 'YouTube & Cyando (CJUE)'), s('a17', 'CDSM Directive, Art. 17', 'Directive DAMUN, art. 17'), s('pol', 'Poland v Parliament (CJEU)', 'Pologne c. Parlement (CJUE)'), s('dsa', 'DSA'), s('si', 'Irish 2021 Regulations', 'Règlement irlandais de 2021'), s('parody', 'Parody exception', 'Exception de parodie')],
-  },
-  {
-    slug: 'cjeu-trade-mark-protection', line: 'green', name: { en: 'Brands', fr: 'Marques' },
-    stops: [s('tmd', 'Trade Mark Directive', 'Directive sur les marques'), s('bellure', 'L’Oréal v Bellure', 'L’Oréal c. Bellure'), s('intel', 'Intel'), s('gf', 'Google France'), s('interflora', 'Interflora'), s('ikea', 'IKEA v Vlaams Belang', 'IKEA c. Vlaams Belang'), s('parody', 'Parody exception', 'Exception de parodie')],
-  },
-];

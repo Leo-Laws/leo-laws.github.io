@@ -19,6 +19,7 @@ export const other = (lang: Lang): Lang => (lang === 'en' ? 'fr' : 'en');
 
 export const ui = {
   nav: {
+    home: { en: 'Home', fr: 'Accueil' },
     essays: { en: 'Essays', fr: 'Essais' },
     projects: { en: 'Projects', fr: 'Projets' },
     cv: { en: 'CV', fr: 'CV' },
@@ -27,6 +28,7 @@ export const ui = {
     switchTo: { en: 'Français', fr: 'English' },
     switchShort: { en: 'FR', fr: 'EN' },
     menu: { en: 'Main menu', fr: 'Menu principal' },
+    skip: { en: 'Skip to content', fr: 'Aller au contenu' },
   },
   meta: {
     description: {
@@ -41,6 +43,20 @@ export const ui = {
     },
     email: { en: 'Email me', fr: 'M’écrire' },
     cv: { en: 'View my CV', fr: 'Voir mon CV' },
+    contact: { en: 'Get in touch', fr: 'Me contacter' },
+    photoAlt: { en: 'Portrait of', fr: 'Portrait de' },
+    kicker: { en: 'LLM International Business Law · University College Cork', fr: 'LLM International Business Law · University College Cork' },
+    tagline: {
+      en: 'Tech, data and digital regulation. Seeking a summer 2027 legal internship.',
+      fr: 'Droit du numérique, des données et de la régulation tech. Je recherche un stage juridique pour l’été 2027.',
+    },
+    download: { en: 'Download CV', fr: 'Télécharger le CV' },
+  },
+  home: {
+    facts: { en: 'Key facts', fr: 'En bref' },
+    writing: { en: 'Selected writing', fr: 'Sélection de travaux' },
+    writingIntro: { en: 'LLM coursework, University College Cork, 2026.', fr: 'Travaux de LLM, University College Cork, 2026.' },
+    before: { en: 'Before law', fr: 'Avant le droit' },
   },
   map: {
     title: { en: 'Four essays, one connected rulebook', fr: 'Quatre essais, un même corpus de règles' },
@@ -77,6 +93,7 @@ export const ui = {
     next: { en: 'Next essay', fr: 'Essai suivant' },
     originalTitle: { en: '', fr: 'Titre original' },
     mailSubject: { en: 'Full text request', fr: 'Demande de texte complet' },
+    details: { en: 'About this essay', fr: 'À propos de cet essai' },
   },
   projects: {
     title: { en: 'Projects before law', fr: 'Projets avant le droit' },
@@ -96,6 +113,7 @@ export const ui = {
     context: { en: 'Context', fr: 'Contexte' },
     did: { en: 'What I did', fr: 'Ce que j’ai fait' },
     results: { en: 'Results', fr: 'Résultats' },
+    story: { en: 'In detail', fr: 'En détail' },
     why: { en: 'Why it matters for a legal team', fr: 'Ce que ça apporte à une équipe juridique' },
     org: { en: 'Organisation', fr: 'Organisation' },
     when: { en: 'Setting', fr: 'Cadre' },
@@ -104,6 +122,9 @@ export const ui = {
     quoteNote: { en: 'My words, translated from French', fr: 'Extrait de mon retour d’expérience' },
     prev: { en: 'Previous project', fr: 'Projet précédent' },
     next: { en: 'Next project', fr: 'Projet suivant' },
+    details: { en: 'About this project', fr: 'À propos de ce projet' },
+    figures: { en: 'In figures', fr: 'En chiffres' },
+    images: { en: 'Images from the project', fr: 'Images du projet' },
   },
   skills: {
     title: { en: 'What I bring to a tech law team', fr: 'Ce que j’apporte à une équipe de droit du numérique' },
@@ -129,6 +150,10 @@ export const ui = {
     seeProjects: { en: 'See the projects from these years', fr: 'Voir les projets de ces années' },
     teaser: { en: 'Education and experience', fr: 'Formation et expérience' },
     teaserLink: { en: 'Full CV', fr: 'CV complet' },
+    ielts: { en: 'English level', fr: 'Niveau d’anglais' },
+    diplomas: { en: 'Diplomas and certificates', fr: 'Diplômes et certificats' },
+    masked: { en: 'Personal details, identification numbers, signatures and some administrative notes are masked. Select a document to see it in full size.', fr: 'Données personnelles, numéros d’identification, signatures et certaines mentions administratives masqués. Choisissez un document pour l’afficher en grand.' },
+    fullSize: { en: 'full size', fr: 'en grand' },
   },
   notes: {
     title: { en: 'Notes', fr: 'Veille' },
@@ -159,10 +184,13 @@ export const ui = {
     ok: { en: 'Thank you, your message has been sent.', fr: 'Merci, votre message a bien été envoyé.' },
     fail: { en: 'The message could not be sent. Please email me directly at', fr: 'Le message n’a pas pu être envoyé. Écrivez-moi directement à' },
     off: { en: 'The form is not active yet. Please email me directly at', fr: 'Le formulaire n’est pas encore actif. Écrivez-moi directement à' },
+    privacy: { en: 'Your details are used only to reply to you. More in the', fr: 'Vos coordonnées servent uniquement à vous répondre. Plus de détails dans les' },
+    privacyLink: { en: 'legal notice and privacy page', fr: 'mentions légales' },
     direct: { en: 'Or directly', fr: 'Ou directement' },
   },
   footer: {
     rights: { en: 'Summaries of my own LLM coursework, University College Cork.', fr: 'Synthèses de mes propres travaux de LLM, University College Cork.' },
+    legal: { en: 'Legal notice and privacy', fr: 'Mentions légales et confidentialité' },
   },
   notFound: {
     title: { en: 'Page not found', fr: 'Page introuvable' },

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactBand from '../components/ContactBand.astro';
+import Arrow from '../components/Arrow.astro';
 import { ui, path, type Lang } from '../i18n/ui';
+import { enOn } from '../lib/lang';
 import { PERSON } from '../config';
 import { essays, type Essay } from '../data/essays';
 interface Props { lang: Lang; essay: Essay }
@@ -11,74 +13,82 @@ const prev = essays[i - 1];
 const next = essays[i + 1];
 const subject = encodeURIComponent(`${ui.essays.mailSubject[lang]}: ${e.title}`);
 const desc = `${e.teaser[lang]}`;
+const en = enOn(lang);
 ---
 <Base lang={lang} title={lang === 'fr' ? e.titleFr : e.title} description={desc} p={`essays/${e.slug}/`} current="essays">
   <article>
-    <section class="band" style={`--c:var(--${e.line});padding-bottom:12px`}>
-      <div class="wrap">
-        <p class="crumb"><a href={path(lang, 'essays/')}>{ui.essays.all[lang]}</a></p>
-        <div class="essayhead">
-          <div class="meta">
-            <span class={`badge ${e.line}`} style={`--c:var(--${e.line})`}>{e.badge[lang]}</span>
-            <span>{e.module} ({e.code})</span>
-          </div>
-          <h1 class="page" lang="en">{e.title}</h1>
-          {lang === 'fr' && <p class="subtitle">{e.titleFr}</p>}
-          <p class="subtitle">{e.teaser[lang]}</p>
+    <div class="progress" aria-hidden="true"></div>
+    <header class="wrap art-head">
+      <p class="crumb"><a href={path(lang, 'essays/')}><Arrow />{ui.essays.all[lang]}</a></p>
+      <div class="grid">
+        <p class="kicker">{e.badge[lang]}</p>
+        <div class="titles">
+          <h1 lang="en">{e.title}</h1>
+          {lang === 'fr' && <p class="title-fr">{e.titleFr}</p>}
+          <p class="standfirst">{e.teaser[lang]}</p>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="band" style="padding-top:40px">
-      <div class="wrap essay">
-        <div class="main">
-          <h2 class="h4">{ui.essays.argument[lang]}</h2>
+    <div class="wrap">
+      <div class="grid art-body">
+        <aside class="rail rail-facts" aria-labelledby="details-title">
+          <h2 class="label" id="details-title">{ui.essays.details[lang]}</h2>
+          <dl>
+            <div class="item"><dt class="label">{ui.essays.module[lang]}</dt><dd><span lang={en}>{e.module}</span> ({e.code})</dd></div>
+            <div class="item"><dt class="label">{ui.essays.format[lang]}</dt><dd>{e.kind[lang]}</dd></div>
+            <div class="item"><dt class="label">{ui.essays.length[lang]}</dt><dd>{ui.essays.words[lang]}</dd></div>
+            <div class="item"><dt class="label">{ui.essays.year[lang]}</dt><dd>2026</dd></div>
+          </dl>
+        </aside>
+
+        <div class="text">
+          <h2>{ui.essays.argument[lang]}</h2>
           {e.summary[lang].map((para) => <p>{para}</p>)}
 
-          <h2 class="h4">{e.outcomeLabel[lang]}</h2>
-          <ul class="plain">
+          <figure class="pull" data-reveal>
+            <blockquote lang="en"><p>“{e.quote}”</p></blockquote>
+            <figcaption>{e.quoteFrom[lang]}{lang === 'fr' ? ` · ${ui.essays.quoteNote.fr}` : ''}</figcaption>
+          </figure>
+
+          <h2>{e.outcomeLabel[lang]}</h2>
+          <ul>
             {e.outcomes[lang].map((o) => <li>{o}</li>)}
           </ul>
 
-          <h2 class="h4">{ui.essays.structure[lang]}</h2>
-          <ul class="outline">
+          <h2>{ui.essays.structure[lang]}</h2>
+          <ol class="outline">
             {e.structure.map((s) => (
               <li>{s.h[lang]}
                 {s.subs && <ul>{s.subs.map((x) => <li>{x[lang]}</li>)}</ul>}
               </li>
             ))}
-          </ul>
+          </ol>
+
+          <div class="request">
+            <a class="btn solid" href={`mailto:${PERSON.email}?subject=${subject}`}>{ui.essays.request[lang]}</a>
+            <a class="more" href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+          </div>
         </div>
 
-        <aside class="side">
-          <blockquote lang="en">“{e.quote}”<cite lang={lang}>{e.quoteFrom[lang]}{lang === 'fr' ? ` · ${ui.essays.quoteNote.fr}` : ''}</cite></blockquote>
-          <dl>
-            <dt>{ui.essays.module[lang]}</dt><dd>{e.module} ({e.code})</dd>
-            <dt>{ui.essays.format[lang]}</dt><dd>{e.kind[lang]}</dd>
-            <dt>{ui.essays.length[lang]}</dt><dd>{ui.essays.words[lang]}</dd>
-            <dt>{ui.essays.year[lang]}</dt><dd>2026</dd>
-          </dl>
-          <h2 class="h4">{ui.essays.authorities[lang]}</h2>
+        <aside class="rail rail-more" aria-labelledby="sources-title">
+          <h2 class="label" id="sources-title">{ui.essays.authorities[lang]}</h2>
           {e.authorities.map((g) => (
-            <>
-              <p style="margin:10px 0 6px;font-size:14px;color:var(--muted)">{g.label[lang]}</p>
-              <ul class="chips">{g.items.map((x) => <li>{x}</li>)}</ul>
-            </>
+            <div>
+              <h3>{g.label[lang]}</h3>
+              <ul lang={en}>{g.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
           ))}
-          <div class="cta">
-            <a class="btn solid" href={`mailto:${PERSON.email}?subject=${subject}`}>{ui.essays.request[lang]}</a>
-          </div>
-          <p class="mail">{PERSON.email}</p>
         </aside>
       </div>
-    </section>
+    </div>
 
-    <section class="band" style="padding-top:0">
-      <nav class="wrap pager" aria-label={ui.essays.all[lang]}>
-        <div>{prev && <a href={path(lang, `essays/${prev.slug}/`)}><span>{ui.essays.prev[lang]}</span><strong>{prev.title}</strong></a>}</div>
-        <div class="next">{next && <a href={path(lang, `essays/${next.slug}/`)}><span>{ui.essays.next[lang]}</span><strong>{next.title}</strong></a>}</div>
-      </nav>
-    </section>
+    <nav class="wrap pager" aria-label={ui.essays.all[lang]}>
+      <div class="grid">
+        {prev && <a class="prev" href={path(lang, `essays/${prev.slug}/`)}><span class="label"><Arrow />{ui.essays.prev[lang]}</span><strong lang={en}>{prev.title}</strong></a>}
+        {next && <a class="next" href={path(lang, `essays/${next.slug}/`)}><span class="label">{ui.essays.next[lang]}<Arrow /></span><strong lang={en}>{next.title}</strong></a>}
+      </div>
+    </nav>
   </article>
   <ContactBand lang={lang} />
 </Base>
