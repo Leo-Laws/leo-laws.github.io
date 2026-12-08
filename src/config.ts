@@ -16,4 +16,4 @@ export const FORMSPREE_ID = 'moedzwjb';
 // Tant que c'est false, les pages d'essais ne sont pas publiées : la page « Travaux écrits »
 // et l'accueil indiquent seulement qu'ils seront en ligne en décembre et disponibles sur demande.
 // Passe à true pour les republier tels quels.
-export const ESSAYS_PUBLIC = false;
+export const ESSAYS_PUBLIC = true;
