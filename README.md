@@ -52,13 +52,13 @@ L'onglet « Notes / Veille » a été retiré du site : il ne contenait encore a
 Il est actif : les messages passent par Formspree (identifiant dans `FORMSPREE_ID`, `src/config.ts`).
 Si tu le vides, le bouton d'envoi est désactivé et la page affiche ton e-mail.
 
-## Essais masqués jusqu'au 8 décembre 2026
+## Masquer ou republier les essais
 
-Tant que `ESSAYS_PUBLIC` vaut `false` dans `src/config.ts`, les pages d'essais ne sont pas publiées :
+Les essais sont en ligne (`ESSAYS_PUBLIC = true` dans `src/config.ts`). Si cette valeur passe à `false`, les pages d'essais ne sont plus publiées :
 la page « Travaux écrits » et l'accueil indiquent qu'ils seront en ligne en décembre et disponibles sur demande.
-Une fois les essais rendus, passe la valeur à `true` : tout réapparaît tel quel (pages, liste, plan du site).
+En la remettant à `true`, tout réapparaît tel quel (pages, liste, plan du site).
 
-Le texte des essais reste visible dans le code du dépôt public (`src/data/essays.ts`) et dans son historique.
+Masquer les pages ne retire pas le texte du code du dépôt public (`src/data/essays.ts`) ni de son historique.
 
 ## Mettre le site en ligne sur GitHub Pages
 
@@ -75,6 +75,6 @@ puis mets la même adresse dans `SITE_URL`.
 
 ## À faire après le 8 décembre 2026
 
-- [ ] Les essais ont été rendus : passe `ESSAYS_PUBLIC` à `true` dans `src/config.ts`.
+- [x] Les essais ont été rendus et republiés (`ESSAYS_PUBLIC = true`).
 - [ ] Les citations correspondent bien aux versions rendues (surtout l'essai Digital Fairness Act).
 - [ ] Les notes obtenues aux essais, si tu veux les afficher une fois publiées.
