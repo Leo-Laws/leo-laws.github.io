@@ -282,6 +282,11 @@ main > .page-head:last-child { padding-bottom: clamp(80px, 12vw, 160px); }
 .entry .stretch::after { content: ""; position: absolute; inset: 0; }
 .entry:hover .stretch { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
 .entry .sub { margin: 8px 0 0; font: italic 500 19px/1.35 var(--serif); color: var(--muted); }
+
+/* Essais masqués jusqu'au 8 décembre : phrase d'attente à la place de la liste */
+.essays-soon { padding-block: 30px 34px; border-block: 1px solid var(--rule); }
+.essays-soon p { margin: 0; max-width: var(--measure); font: 500 clamp(21px, 1.8vw, 25px)/1.35 var(--serif); }
+.essays-soon .cta { margin-top: 24px; }
 .entry .text { margin: 10px 0 0; color: var(--muted); }
 .entry .go { display: none; }
 @media (min-width: 1024px) {

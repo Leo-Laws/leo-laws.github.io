@@ -1,18 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import EssayList from '../components/EssayList.astro';
+import EssaysSoon from '../components/EssaysSoon.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { ui, type Lang } from '../i18n/ui';
+import { ESSAYS_PUBLIC } from '../config';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <Base lang={lang} title={ui.essays.title[lang]} p="essays/" current="essays">
   <header class="wrap grid page-head">
     <h1>{ui.essays.title[lang]}</h1>
-    <p class="intro">{ui.essays.intro[lang]}</p>
+    {ESSAYS_PUBLIC && <p class="intro">{ui.essays.intro[lang]}</p>}
   </header>
   <div class="wrap">
-    <EssayList lang={lang} level={2} />
+    {ESSAYS_PUBLIC ? <EssayList lang={lang} level={2} /> : <EssaysSoon lang={lang} />}
   </div>
   <ContactBand lang={lang} />
 </Base>

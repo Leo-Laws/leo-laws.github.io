@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Source du CV en PDF (public/cv/Leo_Coutif_CV.pdf). Modifie ce fichier, puis lance
+     « node scripts/cv/build-pdf.cjs » pour regénérer le PDF (voir README).
+     Volontairement sans adresse postale ni numéro de téléphone : le PDF est public. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leo Coutif – CV</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; src: url(../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 500; src: url(../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 600; src: url(../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: Cormorant; font-weight: 500; src: url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Cormorant; font-weight: 600; src: url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+
+  @page { size: A4; margin: 0; }
+  :root { --ink: #1c1f1d; --muted: #5b5f5a; --accent: #1f4d3a; --rule: #d6d0c3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); }
+  body { font: 400 8.3pt/1.4 Inter, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 12mm 14mm 10mm; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6mm; padding-bottom: 4mm; border-bottom: 1.2pt solid var(--ink); }
+  h1 { margin: 0; font: 600 30pt/0.95 Cormorant, serif; letter-spacing: .01em; }
+  .title span { display: block; }
+  .title .sep { display: none; }
+  .title { margin-top: 2.2mm; font: 600 7.6pt/1.3 Inter, sans-serif; letter-spacing: .09em; color: var(--accent); }
+  .coords { text-align: right; font-size: 7.9pt; line-height: 1.55; }
+  .coords .k { font-weight: 600; font-size: 6.9pt; letter-spacing: .08em; color: var(--muted); margin-right: 1.6mm; }
+
+  section { margin-top: 4.3mm; }
+  h2 { margin: 0 0 2.4mm; padding-bottom: 1.2mm; border-bottom: .6pt solid var(--rule); font: 600 7.2pt/1 Inter, sans-serif; letter-spacing: .08em; color: var(--accent); }
+  .profile p { font-size: 8.4pt; line-height: 1.45; }
+
+  .job { display: grid; grid-template-columns: 52mm 1fr; gap: 5mm; padding-block: 1.6mm; }
+  .job + .job { border-top: .6pt solid var(--rule); }
+  .role { font-weight: 600; font-size: 7.9pt; line-height: 1.3; letter-spacing: .02em; }
+  .org { margin-top: .8mm; font-size: 7.3pt; letter-spacing: .04em; color: var(--muted); }
+  .when { margin-top: .8mm; font-size: 7.5pt; color: var(--muted); }
+  .job li { position: relative; padding-left: 3.4mm; }
+  .job li + li { margin-top: .9mm; }
+  .job li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .item + .item { margin-top: 2.6mm; }
+  .item h3 { margin: 0; font-weight: 600; font-size: 7.9pt; line-height: 1.3; letter-spacing: .02em; }
+  .item .where { margin-top: .5mm; font-size: 7.5pt; color: var(--muted); }
+  .item p { margin-top: .8mm; }
+  .item p + p { margin-top: .6mm; }
+  .comp li + li { margin-top: 1.4mm; }
+  .comp b, .item b { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Leo Coutif</h1>
+      <p class="title"><span>LLM STUDENT IN INTERNATIONAL BUSINESS LAW</span> <span class="sep">|</span> <span>DIGITAL LAW &amp; COMPLIANCE</span></p>
+    </div>
+    <div class="coords">
+      <p><span class="k">NATIONALITY</span>French (EU) – eligible for Swiss work permit (B/G/L)</p>
+      <p><span class="k">CONTACT</span><a href="mailto:leocoutif@gmail.com">leocoutif@gmail.com</a> · <a href="https://www.linkedin.com/in/leocoutif/">linkedin.com/in/leocoutif</a></p>
+      <p><span class="k">PORTFOLIO</span><a href="https://leo-laws.github.io/">leo-laws.github.io</a></p>
+    </div>
+  </header>
+
+  <section class="profile">
+    <h2>PROFILE</h2>
+    <p>LLM student in International Business Law at University College Cork, with coursework in EU digital market regulation, tech and AI regulation, intellectual property, and digital finance. Completed a two-year apprenticeship at SNCF Voyageurs, where I wrote GDPR and legal compliance procedures and carried out IT equipment checks for 1,500 employees, preceded by an apprenticeship in accounting. Seeking a legal or compliance internship in data protection and tech regulation, available from June 2027.</p>
+  </section>
+
+  <section>
+    <h2>PROFESSIONAL EXPERIENCE</h2>
+    <div class="job">
+      <div>
+        <p class="role">FLEET MANAGER &amp; CSR COMPLIANCE (APPRENTICESHIP)</p>
+        <p class="org">SNCF VOYAGEURS, PARIS, FRANCE</p>
+        <p class="when">September 2023 - August 2025<br>2 years</p>
+      </div>
+      <ul>
+        <li>Wrote internal GDPR and legal compliance procedures and communicated company compliance and management rules across the organisation.</li>
+        <li>Carried out internal IT equipment checks for 1,500 employees; managed allocation, purchasing, and incident handling for the IT services and mobile fleet of the Transilien DR lines.</li>
+        <li>Supported change management on digitalisation and CSR; built budget, financial, and quality-of-work-life monitoring tools.</li>
+        <li>Took part in meetings with central management teams (Transilien, e.SNCF).</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div>
+        <p class="role">JUNIOR ACCOUNTANT &amp; TAX ASSISTANT (APPRENTICESHIP)</p>
+        <p class="org">COGEP PARIS, FRANCE</p>
+        <p class="when">September 2022 - June 2023<br>10 months</p>
+      </div>
+      <ul>
+        <li>Recorded transactions in accounting software and performed regular bank reconciliations for a varied client portfolio.</li>
+        <li>Matched accounts payable and receivable to track outstanding balances.</li>
+        <li>Collected VAT data and helped prepare periodic tax returns and monthly and year-end closing documents.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div>
+        <p class="role">SEASONAL HOSPITALITY WORK</p>
+        <p class="org">COSTA COFFEE, BRASSERIE DU CHÂTEAU (MAFFLIERS, FRANCE) AND OTHER ESTABLISHMENTS</p>
+        <p class="when">May - July 2026</p>
+      </div>
+      <ul>
+        <li>Summer work in several restaurants and cafés, between the language course and the start of the LLM.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2>EDUCATION</h2>
+      <div class="item">
+        <h3>LLM INTERNATIONAL BUSINESS LAW (LLM)</h3>
+        <p class="where">University College Cork (UCC), Ireland | Sept 2026 – Present</p>
+        <p><b>Digital regulation:</b> Law, Regulation and Emerging Technologies; EU Digital Market Law and Policy; Intellectual Property Law</p>
+        <p><b>Finance and trade:</b> Digital Finance and FinTech: Law and Regulations; International Trade Law</p>
+        <p><b>Practice and research:</b> Business Law Practice; Methodology and Writing of Legal Research</p>
+      </div>
+      <div class="item">
+        <h3>ENGLISH LANGUAGE STUDIES</h3>
+        <p class="where">UCC Language Centre, Cork, Ireland | Sept 2025 – Spring 2026</p>
+        <p>The English language school of University College Cork, after moving to Ireland and before starting the LLM.</p>
+      </div>
+      <div class="item">
+        <h3>CERTIFICATE: "LEARNING AI THROUGH VISUALIZATION"</h3>
+        <p class="where">Columbia University (Columbia+) | Summer 2025</p>
+        <p>Introductory online course on how AI systems work, taken to understand the technology behind AI regulation.</p>
+      </div>
+      <div class="item">
+        <h3>BACHELOR OF TECHNOLOGY (BUT) IN BUSINESS &amp; ADMINISTRATION MANAGEMENT</h3>
+        <p class="where">Université Paris Cité, France | Sept 2022 – June 2025</p>
+        <p>Entrepreneurship specialisation, completed through three years of work-study apprenticeships</p>
+        <p><b>Coursework:</b> accounting, taxation, digital data processing, change management, corporate social responsibility</p>
+        <p><b>Key modules:</b> Social Responsibility in Organizations, Digital Data Processing, Digital Transformation of Business</p>
+      </div>
+    </section>
+
+    <div>
+      <section>
+        <h2>KEY COMPETENCIES</h2>
+        <ul class="comp">
+          <li><b>Legal and regulatory:</b> GDPR (procedure drafting in practice); EU digital regulation and IP; legal research with Westlaw, vLex and Légifrance</li>
+          <li><b>Compliance and finance:</b> internal equipment and process checks, CSR/ESG standards, accounting and VAT fundamentals</li>
+          <li><b>Languages:</b> French (native); English (fluent; LLM taught in English, based in Ireland since September 2025)</li>
+          <li><b>AI Tools:</b> Proficient in using generative AI tools, such as Claude or ChatGPT, with the ability to create automated AI agents (Zapier, N8N).</li>
+        </ul>
+      </section>
+      <section>
+        <h2>ACTIVITIES</h2>
+        <div class="item">
+          <h3>Member, UCC Law Society | 2026 – present</h3>
+          <p>Attend seminars and corporate workshops on commercial law, covering topics such as corporate governance, M&amp;A and cross-border transactions.</p>
+          <p>Follow panels and guest lectures on AI regulation, data privacy (GDPR) and the legal implications of emerging technologies.</p>
+          <p>Speak with practising lawyers and industry professionals about regulatory compliance and international legal practice.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>

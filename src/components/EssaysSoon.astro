@@ -1,0 +1,15 @@
+---
+// Tant que les essais sont masqués (ESSAYS_PUBLIC = false dans src/config.ts) :
+// une phrase d'attente et un bouton pour les demander, sans aucun extrait des essais.
+import { ui, type Lang } from '../i18n/ui';
+import { PERSON } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const subject = encodeURIComponent(ui.essays.soonSubject[lang]);
+---
+<div class="essays-soon" data-reveal>
+  <p>{ui.essays.soon[lang]}</p>
+  <div class="cta">
+    <a class="btn solid" href={`mailto:${PERSON.email}?subject=${subject}`}>{ui.essays.soonAsk[lang]}</a>
+  </div>
+</div>

@@ -11,3 +11,8 @@ export const PERSON = {
 // puis colle ici son identifiant (la fin de l'adresse https://formspree.io/f/XXXXXXXX).
 // Tant que c'est vide, la page Contact affiche ton e-mail et le bouton d'envoi reste désactivé.
 export const FORMSPREE_ID = 'moedzwjb';
+
+// Essais : publiés (true). À false, les pages d'essais ne sont plus publiées : la page « Travaux écrits »
+// et l'accueil indiquent seulement qu'ils seront en ligne en décembre et disponibles sur demande.
+// Repasser à true les republie tels quels.
+export const ESSAYS_PUBLIC = true;

@@ -1,7 +1,10 @@
 ---
 import EssayPage from '../../views/EssayPage.astro';
 import { essays } from '../../data/essays';
+import { ESSAYS_PUBLIC } from '../../config';
 export function getStaticPaths() {
+  // Masqués tant que ESSAYS_PUBLIC est false (src/config.ts).
+  if (!ESSAYS_PUBLIC) return [];
   return essays.map((essay) => ({ params: { slug: essay.slug }, props: { essay } }));
 }
 const { essay } = Astro.props;

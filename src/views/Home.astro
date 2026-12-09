@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import Facts from '../components/Facts.astro';
 import EssayList from '../components/EssayList.astro';
+import EssaysSoon from '../components/EssaysSoon.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SkillsTable from '../components/SkillsTable.astro';
 import PathChart from '../components/PathChart.astro';
@@ -12,7 +13,7 @@ import Arrow from '../components/Arrow.astro';
 import { projects, featuredProjects } from '../data/projects';
 import { ui, path, asset, type Lang } from '../i18n/ui';
 import { enOn } from '../lib/lang';
-import { PERSON } from '../config';
+import { PERSON, ESSAYS_PUBLIC } from '../config';
 import { homeFigures } from '../data/charts';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -63,9 +64,9 @@ const person = {
           <h2 id="writing-title">{ui.home.writing[lang]}</h2>
           <p class="intro">{ui.home.writingIntro[lang]}</p>
         </div>
-        <a class="more" href={path(lang, 'essays/')}>{ui.essays.all[lang]}<Arrow /></a>
+        {ESSAYS_PUBLIC && <a class="more" href={path(lang, 'essays/')}>{ui.essays.all[lang]}<Arrow /></a>}
       </div>
-      <EssayList lang={lang} compact />
+      {ESSAYS_PUBLIC ? <EssayList lang={lang} compact /> : <EssaysSoon lang={lang} />}
     </div>
   </section>
 
